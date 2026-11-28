@@ -72,17 +72,8 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
-
-                <input
-                    type="text"
-                    id="CEP"
-                    name="CEP"
-                    value="{{ old('CEP') }}"
-                    required
-                    maxlength="9"
-                    placeholder="00000-000"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                >
+                <input type="text" id="CEP" name="CEP" value="{{ old('CEP') }}" required 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition" maxlength="9">
             </div>
             
 
@@ -206,7 +197,39 @@
     });
 </script>
 
+<script>
+document.getElementById('CEP').addEventListener('blur', async function () {
+    // Remove pontos, traços e outros caracteres
+    const cep = this.value.replace(/\D/g, '');
 
+    // Verifica se o CEP tem 8 números
+    if (cep.length !== 8) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch(
+            `https://viacep.com.br/ws/${cep}/json/`
+        );
+
+        const dados = await resposta.json();
+
+        // Verifica se o CEP existe
+        if (dados.erro) {
+            alert('CEP não encontrado.');
+            return;
+        }
+
+        // Preenche os campos do seu formulário
+        document.getElementById('logradouro').value = dados.logradouro || '';
+        document.getElementById('bairro').value = dados.bairro || '';
+        document.getElementById('localidade').value = dados.localidade || '';
+
+    } catch (erro) {
+        alert('Erro ao consultar o CEP. Verifique sua conexão.');
+    }
+});
+</script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const botao = document.getElementById('btn-localizar');
@@ -401,94 +424,5 @@ document.addEventListener('DOMContentLoaded', function () {
     mapa.on('click', function () {
         erroLocalizacao.classList.add('hidden');
     });
-
-
-
-
-
-
-const inputCEP = document.getElementById("CEP");
-
-// Formatação automática do CEP
-inputCEP.addEventListener("input", function () {
-
-    let cep = this.value.replace(/\D/g, "");
-
-    cep = cep.substring(0, 8);
-
-    if (cep.length > 5) {
-        cep = cep.substring(0, 5) + "-" + cep.substring(5);
-    }
-
-    this.value = cep;
-
-    // Limpa a mensagem anterior
-    this.setCustomValidity("");
-});
-
-// Consulta e validação do CEP
-
-const inputCEP = document.getElementById("CEP");
-
-// Formatação automática
-inputCEP.addEventListener("input", function () {
-
-    let cep = this.value.replace(/\D/g, "");
-    cep = cep.substring(0, 8);
-
-    if (cep.length > 5) {
-        cep = cep.substring(0, 5) + "-" + cep.substring(5);
-    }
-
-    this.value = cep;
-
-    // Limpa a validação anterior
-    this.setCustomValidity("");
-});
-
-// Consulta ao ViaCEP
-inputCEP.addEventListener("blur", async function () {
-
-    const cep = this.value.replace(/\D/g, "");
-
-    if (cep.length === 0) {
-        this.setCustomValidity("");
-        return;
-    }
-
-    if (cep.length !== 8) {
-        this.setCustomValidity("CEP INVÁLIDO");
-        return;
-    }
-
-    try {
-
-        const resposta = await fetch(
-            `https://viacep.com.br/ws/${cep}/json/`
-        );
-
-        const dados = await resposta.json();
-
-        if (dados.erro) {
-            this.setCustomValidity("CEP INVÁLIDO");
-            return;
-        }
-
-        this.setCustomValidity("");
-
-        document.getElementById("logradouro").value = dados.logradouro || "";
-        document.getElementById("bairro").value = dados.bairro || "";
-        document.getElementById("localidade").value = dados.localidade || "";
-
-    } catch (erro) {
-
-        this.setCustomValidity(
-            "Não foi possível consultar o CEP. Verifique sua conexão."
-        );
-
-    }
-
-});
-
 
 </script>
