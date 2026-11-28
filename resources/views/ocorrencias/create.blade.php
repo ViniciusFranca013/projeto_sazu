@@ -72,16 +72,16 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
-            <input
-                    type="text"
-                    id="CEP"
-                    name="CEP"
-                    value="{{ old('CEP') }}"
-                    required
-                    maxlength="9"
-                    placeholder="00000-000"
-                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                >
+                <<input
+            type="text"
+            id="CEP"
+            name="CEP"
+            value="{{ old('CEP') }}"
+            required
+            maxlength="9"
+            placeholder="00000-000"
+            class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+        >
             </div>
             
 
@@ -146,15 +146,6 @@
                 <p class="mt-2 text-sm text-gray-600">
                     Arraste o marcador ou clique no mapa para ajustar o local da ocorrência.
                 </p>
-
-                <input
-                    type="text"
-                    id="validacao-mapa"
-                    required
-                    placeholder="Selecione um ponto no mapa"
-                    autocomplete="off"
-                    class="w-full mt-2 px-4 py-2 border border-gray-300 rounded-md"
-                >
             <!-- FIM DO MAPA -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">
@@ -282,21 +273,11 @@ inputCEP.addEventListener('blur', async function () {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const campoValidacaoMapa = document.getElementById('validacao-mapa');
-    const formulario = document.querySelector('form');
     const botao = document.getElementById('btn-localizar');
     const status = document.getElementById('status-localizacao');
     const campoLatitude = document.getElementById('latitude');
     const campoLongitude = document.getElementById('longitude');
     const elementoMapa = document.getElementById('mapa-cadastro-ocorrencia');
-
-    campoValidacaoMapa.addEventListener('keydown', function(evento) {
-            evento.preventDefault();
-        });
-
-        campoValidacaoMapa.addEventListener('paste', function(evento) {
-            evento.preventDefault();
-        });
 
     if (!elementoMapa || typeof L === 'undefined') {
         if (status) {
@@ -317,17 +298,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Atualiza o marcador e os campos que serão enviados ao Laravel
     function definirLocalizacao(lat, lng) {
+        campoLatitude.value = lat.toFixed(7);
+        campoLongitude.value = lng.toFixed(7);
 
-    // Preenche as coordenadas
-    campoLatitude.value = lat.toFixed(7);
-    campoLongitude.value = lng.toFixed(7);
-
-    campoValidacaoMapa.value = 'Localização selecionada';
-
-    // Limpa a mensagem de validação
-    campoLatitude.setCustomValidity('');
-
-    if (marcador) {
+        if (marcador) {
             marcador.setLatLng([lat, lng]);
         } else {
             marcador = L.marker([lat, lng], {
@@ -339,7 +313,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 campoLatitude.value = ponto.lat.toFixed(7);
                 campoLongitude.value = ponto.lng.toFixed(7);
-                campoLatitude.setCustomValidity('');
 
                 status.textContent = 'Local ajustado. Confira o ponto antes de cadastrar.';
             });
@@ -349,19 +322,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         mapa.panTo([lat, lng]);
     }
-
-    // Validação para exigir um ponto no mapa
-    formulario.addEventListener('submit', function (evento) {
-        if (campoLatitude.value === '' || campoLongitude.value === '') {
-            evento.preventDefault();
-
-            campoLatitude.setCustomValidity(
-                'Selecione a localização da ocorrência no mapa antes de enviar.'
-            );
-
-            campoLatitude.reportValidity();
-        }
-    });
 
     // Clicar em qualquer lugar do mapa reposiciona o marcador
     mapa.on('click', function (evento) {
@@ -471,4 +431,39 @@ document.addEventListener('DOMContentLoaded', function () {
         mapa.invalidateSize();
     }, 200);
 });
+</script>
+<script>
+    
+    // Impedir o envio se nenhuma localização tiver sido selecionada
+    const formulario = document.querySelector('form');
+    const erroLocalizacao = document.getElementById('erro-localizacao');
+
+    formulario.addEventListener('submit', function (evento) {
+        const latitude = campoLatitude.value.trim();
+        const longitude = campoLongitude.value.trim();
+
+        if (latitude === '' || longitude === '') {
+            evento.preventDefault();
+
+            erroLocalizacao.classList.remove('hidden');
+
+            erroLocalizacao.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            status.textContent =
+                'Selecione a localização da ocorrência no mapa antes de continuar.';
+
+            return;
+        }
+
+        erroLocalizacao.classList.add('hidden');
+    });
+
+    // Ocultar o aviso quando o usuário selecionar um ponto no mapa
+    mapa.on('click', function () {
+        erroLocalizacao.classList.add('hidden');
+    });
+
 </script>
