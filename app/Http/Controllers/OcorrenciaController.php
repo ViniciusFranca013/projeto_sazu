@@ -44,7 +44,7 @@ class OcorrenciaController extends Controller
             'descricao_problema' => 'required|max:255',
             'prioridade_problema' => 'required|max:255',
             'bairro'=> 'required|max:255',
-            'data_ocorrencia' => 'required|date',
+            'data_ocorrencia' => 'now()->toDateString()|date',
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
         ], [
@@ -61,6 +61,8 @@ class OcorrenciaController extends Controller
         $validatedData['foto'] = $path;
 
         $validatedData['situação'] = 'Em análise'; // ALTERADO
+            $validatedData['data_ocorrencia'] = now()->toDateString();
+
         $user = auth()->user();
         $id_usuario = $user->id;
         $cidadao = Cidadao::where('fk_usuario', $id_usuario)->first();

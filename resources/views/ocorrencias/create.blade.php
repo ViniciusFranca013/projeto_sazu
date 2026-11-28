@@ -72,7 +72,7 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
-                <<input
+                <input
             type="text"
             id="CEP"
             name="CEP"
@@ -172,11 +172,7 @@
                 </div>
             </div>
             
-             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Data</label>
-                <input type="date" id="data_ocorrencia" name="data_ocorrencia" value="{{ old('data_ocorrencia') }}" required 
-                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-            </div>
+             
              
             <div class="pt-2 flex justify-end">
                 <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-md transition duration-200 shadow-sm">
