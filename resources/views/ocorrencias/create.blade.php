@@ -299,9 +299,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Atualiza o marcador e os campos que serão enviados ao Laravel
     function definirLocalizacao(lat, lng) {
-        campoLatitude.setCustomValidity('');
 
-        if (marcador) {
+    // Preenche as coordenadas
+    campoLatitude.value = lat.toFixed(7);
+    campoLongitude.value = lng.toFixed(7);
+
+    // Limpa a mensagem de validação
+    campoLatitude.setCustomValidity('');
+
+    if (marcador) {
             marcador.setLatLng([lat, lng]);
         } else {
             marcador = L.marker([lat, lng], {
@@ -313,6 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 campoLatitude.value = ponto.lat.toFixed(7);
                 campoLongitude.value = ponto.lng.toFixed(7);
+                campoLatitude.setCustomValidity('');
 
                 status.textContent = 'Local ajustado. Confira o ponto antes de cadastrar.';
             });
