@@ -146,6 +146,15 @@
                 <p class="mt-2 text-sm text-gray-600">
                     Arraste o marcador ou clique no mapa para ajustar o local da ocorrência.
                 </p>
+
+                <input
+                    type="text"
+                    id="validacao-mapa"
+                    required
+                    placeholder="Selecione um ponto no mapa"
+                    autocomplete="off"
+                    class="w-full mt-2 px-4 py-2 border border-gray-300 rounded-md"
+                >
             <!-- FIM DO MAPA -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">
@@ -273,12 +282,21 @@ inputCEP.addEventListener('blur', async function () {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const campoValidacaoMapa = document.getElementById('validacao-mapa');
     const formulario = document.querySelector('form');
     const botao = document.getElementById('btn-localizar');
     const status = document.getElementById('status-localizacao');
     const campoLatitude = document.getElementById('latitude');
     const campoLongitude = document.getElementById('longitude');
     const elementoMapa = document.getElementById('mapa-cadastro-ocorrencia');
+
+    campoValidacaoMapa.addEventListener('keydown', function(evento) {
+            evento.preventDefault();
+        });
+
+        campoValidacaoMapa.addEventListener('paste', function(evento) {
+            evento.preventDefault();
+        });
 
     if (!elementoMapa || typeof L === 'undefined') {
         if (status) {
@@ -303,6 +321,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // Preenche as coordenadas
     campoLatitude.value = lat.toFixed(7);
     campoLongitude.value = lng.toFixed(7);
+
+    campoValidacaoMapa.value = 'Localização selecionada';
 
     // Limpa a mensagem de validação
     campoLatitude.setCustomValidity('');
