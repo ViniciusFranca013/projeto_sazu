@@ -72,8 +72,16 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
-                <input type="text" id="CEP" name="CEP" value="{{ old('CEP') }}" required 
-                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition" maxlength="9">
+                <<input
+                    type="text"
+                    id="CEP"
+                    name="CEP"
+                    value="{{ old('CEP') }}"
+                    required
+                    maxlength="9"
+                    placeholder="00000-000"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                >
             </div>
             
 
@@ -198,12 +206,39 @@
 </script>
 
 <script>
-document.getElementById('CEP').addEventListener('blur', async function () {
-    // Remove pontos, traços e outros caracteres
+
+const inputCEP = document.getElementById('CEP');
+
+// Formatação automática e bloqueio de letras
+inputCEP.addEventListener('input', function () {
+    let cep = this.value.replace(/\D/g, '');
+
+    cep = cep.substring(0, 8);
+
+    if (cep.length > 5) {
+        cep = cep.substring(0, 5) + '-' + cep.substring(5);
+    }
+
+    this.value = cep;
+
+    // Limpa mensagens anteriores
+    this.setCustomValidity('');
+});
+
+// Consulta e validação do CEP
+inputCEP.addEventListener('blur', async function () {
     const cep = this.value.replace(/\D/g, '');
 
-    // Verifica se o CEP tem 8 números
+    // Se estiver vazio, mantém a validação normal do required
+    if (cep.length === 0) {
+        this.setCustomValidity('');
+        return;
+    }
+
+    // Verifica se possui os 8 dígitos
     if (cep.length !== 8) {
+        this.setCustomValidity('COMPLETE O CAMPO');
+        this.reportValidity();
         return;
     }
 
@@ -214,22 +249,28 @@ document.getElementById('CEP').addEventListener('blur', async function () {
 
         const dados = await resposta.json();
 
-        // Verifica se o CEP existe
+        // CEP não encontrado
         if (dados.erro) {
-            alert('CEP não encontrado.');
+            this.setCustomValidity('CEP NÃO ENCONTRADO');
+            this.reportValidity();
             return;
         }
 
-        // Preenche os campos do seu formulário
+        this.setCustomValidity('');
+
+        // Preenche os campos automaticamente
         document.getElementById('logradouro').value = dados.logradouro || '';
         document.getElementById('bairro').value = dados.bairro || '';
         document.getElementById('localidade').value = dados.localidade || '';
 
     } catch (erro) {
-        alert('Erro ao consultar o CEP. Verifique sua conexão.');
+        this.setCustomValidity('ERRO AO CONSULTAR O CEP');
+        this.reportValidity();
     }
 });
+
 </script>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const botao = document.getElementById('btn-localizar');
