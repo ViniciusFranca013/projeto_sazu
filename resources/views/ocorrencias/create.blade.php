@@ -72,7 +72,7 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
-                <<input
+            <input
                     type="text"
                     id="CEP"
                     name="CEP"
@@ -273,6 +273,7 @@ inputCEP.addEventListener('blur', async function () {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const formulario = document.querySelector('form');
     const botao = document.getElementById('btn-localizar');
     const status = document.getElementById('status-localizacao');
     const campoLatitude = document.getElementById('latitude');
@@ -298,8 +299,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Atualiza o marcador e os campos que serão enviados ao Laravel
     function definirLocalizacao(lat, lng) {
-        campoLatitude.value = lat.toFixed(7);
-        campoLongitude.value = lng.toFixed(7);
+        campoLatitude.setCustomValidity('');
 
         if (marcador) {
             marcador.setLatLng([lat, lng]);
@@ -322,6 +322,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
         mapa.panTo([lat, lng]);
     }
+
+    // Validação para exigir um ponto no mapa
+    formulario.addEventListener('submit', function (evento) {
+        if (campoLatitude.value === '' || campoLongitude.value === '') {
+            evento.preventDefault();
+
+            campoLatitude.setCustomValidity(
+                'Selecione a localização da ocorrência no mapa antes de enviar.'
+            );
+
+            campoLatitude.reportValidity();
+        }
+    });
 
     // Clicar em qualquer lugar do mapa reposiciona o marcador
     mapa.on('click', function (evento) {
@@ -431,39 +444,4 @@ document.addEventListener('DOMContentLoaded', function () {
         mapa.invalidateSize();
     }, 200);
 });
-</script>
-<script>
-    
-    // Impedir o envio se nenhuma localização tiver sido selecionada
-    const formulario = document.querySelector('form');
-    const erroLocalizacao = document.getElementById('erro-localizacao');
-
-    formulario.addEventListener('submit', function (evento) {
-        const latitude = campoLatitude.value.trim();
-        const longitude = campoLongitude.value.trim();
-
-        if (latitude === '' || longitude === '') {
-            evento.preventDefault();
-
-            erroLocalizacao.classList.remove('hidden');
-
-            erroLocalizacao.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
-
-            status.textContent =
-                'Selecione a localização da ocorrência no mapa antes de continuar.';
-
-            return;
-        }
-
-        erroLocalizacao.classList.add('hidden');
-    });
-
-    // Ocultar o aviso quando o usuário selecionar um ponto no mapa
-    mapa.on('click', function () {
-        erroLocalizacao.classList.add('hidden');
-    });
-
 </script>
