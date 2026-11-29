@@ -5,6 +5,7 @@ use App\Http\Controllers\OcorrenciaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
+use App\Http\Middleware\AdminOnly;
 
 Route::get('/', function () {
     return view('auth/login');
@@ -27,6 +28,16 @@ Route::middleware('auth')->group(function () {
     'imagem'
 ])->name('ocorrencias.imagem');
 });
+
+Route::middleware(['auth', AdminOnly::class])
+    ->prefix('admin')
+    ->group(function () {
+
+        Route::get('/ocorrencias/{ocorrencia}/edit', 
+            [OcorrenciaController::class, 'editAdmin'])
+            ->name('ocorrencias.edit_admin');
+
+    });
 
 Route::resource('posts', PostController::class); // add this resource route
 Route::resource('cidadaos', CidadaoController::class); // add this resource route
