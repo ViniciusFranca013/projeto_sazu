@@ -8,7 +8,11 @@ use App\Http\Controllers\PostController;
 use App\Http\Middleware\AdminOnly;
 
 Route::get('/', function () {
-    return view('auth/login');
+    if (auth()->check()) {
+        return redirect()->route('dashboard');
+    }
+
+    return view('auth.login');
 });
 
 Route::get('/dashboard', [CidadaoController::class, 'index'])
