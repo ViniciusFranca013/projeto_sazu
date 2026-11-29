@@ -413,3 +413,42 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 </script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const campoCEP = document.getElementById('CEP');
+
+    // Formatação e validação do CEP
+    campoCEP.addEventListener('input', function () {
+
+        let cep = campoCEP.value.replace(/\D/g, '');
+        cep = cep.substring(0, 8);
+
+        if (cep.length > 5) {
+            cep = cep.replace(/^(\d{5})(\d)/, '$1-$2');
+        }
+
+        campoCEP.value = cep;
+
+        // Validação do CEP
+        if (cep.length === 0) {
+            campoCEP.setCustomValidity('');
+        }
+        else if (cep.replace(/\D/g, '').length < 8) {
+            campoCEP.setCustomValidity('Complete o CEP. Informe os 8 dígitos.');
+        }
+        else {
+            campoCEP.setCustomValidity('');
+        }
+    });
+
+    // Valida também quando o usuário tenta enviar o formulário
+    campoCEP.addEventListener('invalid', function () {
+        if (campoCEP.value.replace(/\D/g, '').length < 8) {
+            campoCEP.setCustomValidity('CEP inválido. Informe os 8 dígitos.');
+        }
+    });
+
+});
+</script>
+
