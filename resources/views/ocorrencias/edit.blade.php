@@ -74,7 +74,6 @@
                 <label class="block text-sm font-medium text-gray-700 mb-1">Tipo Ocorrencia</label>
                 <input type="text" id="title" name="Tipo_ocorrencia" value="{{ old('Tipo_ocorrencia') }}" required readonly
                     class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-                >
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
