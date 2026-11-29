@@ -156,7 +156,7 @@
                         <th>Ocorrência</th>
                         <th>Situação</th>
                         <th>Prioridade</th>
-                        <th>Data da ocorrência</th>
+                        <th>Data da Ocorrência</th>
                         <th colspan="2">Ações</th>
                     </tr>
                 </thead>
