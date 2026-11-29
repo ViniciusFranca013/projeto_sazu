@@ -42,7 +42,6 @@ class OcorrenciaController extends Controller
             'CEP' => 'required|max:255',
            'foto' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
             'descricao_problema' => 'required|max:255',
-            'prioridade_problema' => 'required|max:255',
             'bairro'=> 'required|max:255',
             'data_ocorrencia' => 'now()->toDateString()|date',
             'latitude' => 'required|numeric|between:-90,90',

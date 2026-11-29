@@ -60,16 +60,7 @@
                 >{{ old('descricao_problema') }}</textarea>
             </div>
 
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Prioridade</label>
-                <select type="text" id="prioridade_problema" name="prioridade_problema" value="{{ old('prioridade_problema') }}" required 
-                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
-                        <option value="">Selecione uma opção</option>
-                        <option value="Baixa" {{ old('prioridade_problema') == 'Baixa' ? 'selected' : '' }}>Baixa</option>
-                        <option value="Media" {{ old('prioridade_problema') == 'Media' ? 'selected' : '' }}>Média</option>
-                         <option value="Alta" {{ old('prioridade_problema') == 'Alta' ? 'selected' : '' }}>Alta</option>
-                </select>
-            </div>
+            
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
                 <input
