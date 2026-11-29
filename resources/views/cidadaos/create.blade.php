@@ -10,7 +10,7 @@
     <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-lg shadow-md">
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-bold text-gray-900">FAÇA SEU CADASTRO</h1>
-            <a href="{{ route('posts.index') }}" class="text-gray-600 hover:text-gray-900 underline text-sm transition">Voltar</a>
+            <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900 underline text-sm transition">Voltar</a>
         </div>
 
         @if($errors->any())

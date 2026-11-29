@@ -31,8 +31,7 @@ private function verificarPropriedade(Ocorrencia $ocorrencia)
     abort_unless(
         $cidadao &&
         (int) $ocorrencia->FK_CIDADAO_Id_cidadao === (int) $cidadao->Id_cidadao,
-        403,
-        'Você não tem autorização para acessar esta ocorrência.'
+        ' 403 Você não tem autorização para acessar esta ocorrência.'
     );
 }
 
