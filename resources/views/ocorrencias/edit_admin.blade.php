@@ -59,18 +59,25 @@
             <a href="{{ route('cidadaos.index') }}" class="text-gray-600 hover:text-gray-900 underline text-sm transition">Voltar a página</a>
         </div>
                 <div>
-            <label>Nome de quem registrou</label>
+            <label>Nome:</label>
             <input type="text"
                 value="{{ $cidadao->nome ?? 'Não informado' }}"
                 readonly>
         </div>
 
         <div>
-            <label>CPF de quem registrou</label>
+            <label>CPF</label>
             <input type="text"
                 value="{{ $cidadao->CPF ?? 'Não informado' }}"
                 readonly>
         </div>
+        <div>
+            <label>Telefone</label>
+            <input type="text"
+                value="{{ $cidadao->telefone ?? 'Não informado' }}"
+                readonly>
+        </div>
+
 
         @if($errors->any())
             <div class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded mb-6">
