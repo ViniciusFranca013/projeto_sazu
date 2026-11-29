@@ -13,6 +13,30 @@ use Illuminate\Support\Facades\DB;
 class OcorrenciaController extends Controller
 {
     /**
+ * Verifica se a ocorrência pertence ao cidadão autenticado.
+ */
+private function verificarPropriedade(Ocorrencia $ocorrencia)
+{
+    $user = Auth::user();
+
+    // Administradores podem acessar todas as ocorrências
+    if ($user->usertype === 'admin') {
+        return;
+    }
+
+    // Busca o cidadão vinculado ao usuário logado
+    $cidadao = Cidadao::where('fk_usuario', $user->id)->first();
+
+    // Impede o acesso se não existir vínculo ou se a ocorrência for de outra pessoa
+    abort_unless(
+        $cidadao &&
+        (int) $ocorrencia->FK_CIDADAO_Id_cidadao === (int) $cidadao->Id_cidadao,
+        403,
+        'Você não tem autorização para acessar esta ocorrência.'
+    );
+}
+
+    /**
      * Display a listing of the resource.
      */
     public function index()
@@ -96,11 +120,13 @@ class OcorrenciaController extends Controller
      */
     public function edit(Ocorrencia $ocorrencia)
     {
+        $this->verificarPropriedade($ocorrencia);
         return view('ocorrencias.edit', compact('ocorrencia'));
     }
 
    public function editAdmin(Ocorrencia $ocorrencia)
 {
+    $this->verificarPropriedade($ocorrencia);
     // Busca os dados do cidadão que registrou a ocorrência
     $cidadao = Cidadao::find($ocorrencia->FK_CIDADAO_Id_cidadao);
 
@@ -112,6 +138,7 @@ class OcorrenciaController extends Controller
      */
    public function update(Request $request, Ocorrencia $ocorrencia)
 {
+    $this->verificarPropriedade($ocorrencia);
     $validatedData = $request->validate([
         'Tipo_ocorrencia' => 'required|max:255',
         'Rua' => 'required|max:255',
@@ -164,6 +191,7 @@ class OcorrenciaController extends Controller
      */
     public function destroy(Ocorrencia $ocorrencia)
     {
+        $this->verificarPropriedade($ocorrencia);
         $ocorrencia->delete();
 
         return redirect()->route('cidadaos.index')->with('success', 'Ocorrência deletada com sucesso.');
