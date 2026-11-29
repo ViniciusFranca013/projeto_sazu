@@ -60,6 +60,7 @@ class OcorrenciaController extends Controller
         $validatedData['foto'] = $path;
 
         $validatedData['situação'] = 'Em análise'; // ALTERADO
+        $validatedData['prioridade_problema'] = 'A definir'; // ALTERADO
             $validatedData['data_ocorrencia'] = now()->toDateString();
 
         $user = auth()->user();
