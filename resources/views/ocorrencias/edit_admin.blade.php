@@ -414,41 +414,67 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
 
-    const campoCEP = document.getElementById('CEP');
+const inputCEP = document.getElementById('CEP');
 
-    // Formatação e validação do CEP
-    campoCEP.addEventListener('input', function () {
+// Formatação automática e bloqueio de letras
+inputCEP.addEventListener('input', function () {
+    let cep = this.value.replace(/\D/g, '');
 
-        let cep = campoCEP.value.replace(/\D/g, '');
-        cep = cep.substring(0, 8);
+    cep = cep.substring(0, 8);
 
-        if (cep.length > 5) {
-            cep = cep.replace(/^(\d{5})(\d)/, '$1-$2');
-        }
+    if (cep.length > 5) {
+        cep = cep.substring(0, 5) + '-' + cep.substring(5);
+    }
 
-        campoCEP.value = cep;
+    this.value = cep;
 
-        // Validação do CEP
-        if (cep.length === 0) {
-            campoCEP.setCustomValidity('');
-        }
-        else if (cep.replace(/\D/g, '').length < 8) {
-            campoCEP.setCustomValidity('Complete o CEP. Informe os 8 dígitos.');
-        }
-        else {
-            campoCEP.setCustomValidity('');
-        }
-    });
-
-    // Valida também quando o usuário tenta enviar o formulário
-    campoCEP.addEventListener('invalid', function () {
-        if (campoCEP.value.replace(/\D/g, '').length < 8) {
-            campoCEP.setCustomValidity('CEP inválido. Informe os 8 dígitos.');
-        }
-    });
-
+    // Limpa mensagens anteriores
+    this.setCustomValidity('');
 });
-</script>
 
+// Consulta e validação do CEP
+inputCEP.addEventListener('blur', async function () {
+    const cep = this.value.replace(/\D/g, '');
+
+    // Se estiver vazio, mantém a validação normal do required
+    if (cep.length === 0) {
+        this.setCustomValidity('');
+        return;
+    }
+
+    // Verifica se possui os 8 dígitos
+    if (cep.length !== 8) {
+        this.setCustomValidity('COMPLETE O CAMPO');
+        this.reportValidity();
+        return;
+    }
+
+    try {
+        const resposta = await fetch(
+            `https://viacep.com.br/ws/${cep}/json/`
+        );
+
+        const dados = await resposta.json();
+
+        // CEP não encontrado
+        if (dados.erro) {
+            this.setCustomValidity('CEP NÃO ENCONTRADO');
+            this.reportValidity();
+            return;
+        }
+
+        this.setCustomValidity('');
+
+        // Preenche os campos automaticamente
+        document.getElementById('logradouro').value = dados.logradouro || '';
+        document.getElementById('bairro').value = dados.bairro || '';
+        document.getElementById('localidade').value = dados.localidade || '';
+
+    } catch (erro) {
+        this.setCustomValidity('ERRO AO CONSULTAR O CEP');
+        this.reportValidity();
+    }
+});
+
+</script>
