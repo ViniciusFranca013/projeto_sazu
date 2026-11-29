@@ -99,9 +99,12 @@ class OcorrenciaController extends Controller
         return view('ocorrencias.edit', compact('ocorrencia'));
     }
 
-    public function editAdmin(Ocorrencia $ocorrencia)
+   public function editAdmin(Ocorrencia $ocorrencia)
 {
-    return view('ocorrencias.edit_admin', compact('ocorrencia'));
+    // Busca os dados do cidadão que registrou a ocorrência
+    $cidadao = Cidadao::find($ocorrencia->FK_CIDADAO_Id_cidadao);
+
+    return view('ocorrencias.edit_admin', compact('ocorrencia', 'cidadao'));
 }
 
     /**
