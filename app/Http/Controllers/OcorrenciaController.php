@@ -118,7 +118,7 @@ class OcorrenciaController extends Controller
         'Numero' => 'required|max:255',
         'Cidade' => 'required|max:255',
         'CEP' => 'required|max:255',
-        'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:20048',
         'descricao_problema' => 'required|max:255',
         'prioridade_problema' => 'required|max:255',
         'bairro' => 'required|max:255',
