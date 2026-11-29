@@ -118,7 +118,7 @@
             <!--2° FORM-->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Rua</label>
-                <input type="text" id="title" name="Rua" value="{{ old('Rua', $ocorrencia->Rua) }}" required 
+                <input type="text" id="logradouro" name="Rua" value="{{ old('Rua', $ocorrencia->Rua) }}" required 
                     class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"readonly>
             </div>
 
@@ -136,7 +136,7 @@
             <!--3° FORM-->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Cidade</label>
-                <input type="text" id="Cidade" name="Cidade" value="{{ old('Cidade', $ocorrencia->Cidade) }}" required 
+                <input type="text" id="localidade" name="Cidade" value="{{ old('Cidade', $ocorrencia->Cidade) }}" required 
                     class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"readonly>
             </div>
             
@@ -422,68 +422,78 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 </script>
 
+
 <script>
+document.addEventListener('DOMContentLoaded', function () {
 
-const inputCEP = document.getElementById('CEP');
+    const inputCEP = document.getElementById('CEP');
 
-// Formatação automática e bloqueio de letras
-inputCEP.addEventListener('input', function () {
-    let cep = this.value.replace(/\D/g, '');
+    // Formatação automática e bloqueio de letras
+    inputCEP.addEventListener('input', function () {
 
-    cep = cep.substring(0, 8);
+        let cep = this.value.replace(/\D/g, '');
 
-    if (cep.length > 5) {
-        cep = cep.substring(0, 5) + '-' + cep.substring(5);
-    }
+        cep = cep.substring(0, 8);
 
-    this.value = cep;
+        if (cep.length > 5) {
+            cep = cep.substring(0, 5) + '-' + cep.substring(5);
+        }
 
-    // Limpa mensagens anteriores
-    this.setCustomValidity('');
-});
+        this.value = cep;
 
-// Consulta e validação do CEP
-inputCEP.addEventListener('blur', async function () {
-    const cep = this.value.replace(/\D/g, '');
-
-    // Se estiver vazio, mantém a validação normal do required
-    if (cep.length === 0) {
+        // Limpa mensagens anteriores
         this.setCustomValidity('');
-        return;
-    }
+    });
 
-    // Verifica se possui os 8 dígitos
-    if (cep.length !== 8) {
-        this.setCustomValidity('COMPLETE O CAMPO');
-        this.reportValidity();
-        return;
-    }
+    // Consulta e validação do CEP
+    inputCEP.addEventListener('blur', async function () {
 
-    try {
-        const resposta = await fetch(
-            `https://viacep.com.br/ws/${cep}/json/`
-        );
+        const cep = this.value.replace(/\D/g, '');
 
-        const dados = await resposta.json();
+        if (cep.length === 0) {
+            this.setCustomValidity('');
+            return;
+        }
 
-        // CEP não encontrado
-        if (dados.erro) {
-            this.setCustomValidity('CEP NÃO ENCONTRADO');
+        if (cep.length !== 8) {
+            this.setCustomValidity('COMPLETE O CAMPO');
             this.reportValidity();
             return;
         }
 
-        this.setCustomValidity('');
+        try {
 
-        // Preenche os campos automaticamente
-        document.getElementById('logradouro').value = dados.logradouro || '';
-        document.getElementById('bairro').value = dados.bairro || '';
-        document.getElementById('localidade').value = dados.localidade || '';
+            const resposta = await fetch(
+                `https://viacep.com.br/ws/${cep}/json/`
+            );
 
-    } catch (erro) {
-        this.setCustomValidity('ERRO AO CONSULTAR O CEP');
-        this.reportValidity();
-    }
+            if (!resposta.ok) {
+                throw new Error('Falha na consulta');
+            }
+
+            const dados = await resposta.json();
+
+            if (dados.erro) {
+                this.setCustomValidity('CEP NÃO ENCONTRADO');
+                this.reportValidity();
+                return;
+            }
+
+            this.setCustomValidity('');
+
+            // Preenche os campos do formulário
+            document.getElementById('logradouro').value = dados.logradouro || '';
+            document.getElementById('bairro').value = dados.bairro || '';
+            document.getElementById('localidade').value = dados.localidade || '';
+
+        } catch (erro) {
+
+            this.setCustomValidity('ERRO AO CONSULTAR O CEP');
+            this.reportValidity();
+
+        }
+
+    });
+
 });
-
 </script>
