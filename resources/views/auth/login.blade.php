@@ -14,7 +14,7 @@
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" :value="__('Senha')" />
+            <x-input-label for="password" :value="__('CPF')" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
