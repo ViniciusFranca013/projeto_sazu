@@ -497,29 +497,7 @@
                 }
             }
 
-            const card = `
-                <a href="/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit-admin"
-                   style="display:block; width:260px; max-width:100%; color:#0f172a; text-decoration:none; font-family:'Public Sans',Arial,sans-serif;">
-                    ${fotoHTML}
-                    <div style="padding:12px;">
-                        <p style="margin:5px 0;">
-                            <strong>Tipo:</strong>
-                            ${escaparHTML(ocorrencia.Tipo_ocorrencia)}
-                        </p>
-                        <p style="margin:5px 0;">
-                            <strong>Prioridade:</strong>
-                            ${escaparHTML(ocorrencia.prioridade_problema)}
-                        </p>
-                        <p style="margin:5px 0;">
-                            <strong>Situação:</strong>
-                            ${escaparHTML(ocorrencia['situação'])}
-                        </p>
-                        <p style="margin:5px 0;">
-                            <strong>Data:</strong>
-                            ${escaparHTML(dataFormatada)}
-                        </p>
-                        <div style="margin-top:12px; padding-top:10px; border-top:1px solid #cbd5e1; color:#1351B4; font-weight:700; text-align:center;">
-                            Clique para editar a ocorrência &rarr;
+v
                         </div>
                     </div>
                 </a>

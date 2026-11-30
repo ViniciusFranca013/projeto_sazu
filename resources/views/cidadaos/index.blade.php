@@ -133,6 +133,7 @@
             </div>
         @endif
 
+
         <!-- Mapa de Ocorrências -->
         <section class="sazu-card p-4 mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -142,12 +143,96 @@
                         Visualize os registros georreferenciados e clique nos marcadores para ver os detalhes.
                     </p>
                 </div>
+
                 <div class="d-flex flex-wrap gap-2 small fw-semibold">
                     <span class="badge text-bg-danger">Alta prioridade</span>
                     <span class="badge text-bg-warning text-dark">Média prioridade</span>
                     <span class="badge text-bg-primary">Baixa prioridade</span>
                 </div>
             </div>
+
+            <!-- Mantenha aqui o restante do código original do mapa da Front-end -->
+        </section>
+
+        <!-- Tabela de Ocorrências -->
+        <div class="card-body">
+
+            <table class="table table-sm table-striped table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ocorrência</th>
+                        <th>Situação</th>
+                        <th>Prioridade</th>
+                        <th>Imagem</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (count($ocorrencias) > 0)
+
+                        @foreach ($ocorrencias as $ocorrencia)
+
+                            <tr>
+
+                                <td>
+                                    {{ $ocorrencia->Id_reclamacao }}
+                                </td>
+
+                                <td>
+                                    {{ $ocorrencia->Tipo_ocorrencia }}
+                                </td>
+
+                                <td>
+                                    {{ $ocorrencia->situação }}
+                                </td>
+
+                                <td>
+                                    {{ $ocorrencia->prioridade_problema }}
+                                </td>
+
+                                <td>
+                                    <figure>
+                                        <img
+                                            src="{{ route('ocorrencias.imagem', $ocorrencia->Id_reclamacao) }}"
+                                            alt="Imagem da ocorrência"
+                                        >
+                                    </figure>
+                                </td>
+
+                                <td>
+                                    <a href="{{ route('ocorrencias.edit', $ocorrencia->Id_reclamacao) }}"
+                                       class="btn btn-primary btn-sm">
+                                        Mais informações
+                                        <i class="fa-regular fa-pen-to-square"></i>
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                            <!-- Modal de exclusão: mantenha aqui o restante do modal original da main -->
+
+                        @endforeach
+
+                    @else
+
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                Nenhuma ocorrência cadastrada.
+                            </td>
+                        </tr>
+
+                    @endif
+
+                </tbody>
+
+            </table>
+
+        </div>
+
 
             <div id="mapa-ocorrencias"></div>
         </section>

@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind, Bootstrap (Modal) & Leaflet -->
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -27,29 +28,184 @@
             padding-bottom: 12px;
         }
 
-        .status-analise {
-            background-color: #B45309 !important;
-            color: #FFFFFF !important;
-            font-weight: 700 !important;
-        }
 
-        .status-andamento {
-            background-color: #1351B4 !important;
-            color: #FFFFFF !important;
-            font-weight: 700 !important;
-        }
+       .status-analise {
+    background-color: #B45309 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
 
-        .status-realizado {
-            background-color: #168821 !important;
-            color: #FFFFFF !important;
-            font-weight: 700 !important;
-        }
+.status-andamento {
+    background-color: #1351B4 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
 
-        #situação option {
-            background-color: #FFFFFF !important;
-            color: #0F172A !important;
-            font-weight: 600;
-        }
+   <!-- Início do card -->
+<div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-lg shadow-md">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900">
+            OCORRÊNCIA # {{ $ocorrencia->Id_reclamacao }}
+        </h1>
+
+        <a href="{{ route('cidadaos.index') }}"
+           class="text-gray-600 hover:text-gray-900 underline text-sm transition">
+            Voltar a página
+        </a>
+    </div>
+
+    <div>
+        <label>Nome:</label>
+        <input type="text"
+               value="{{ $cidadao->nome ?? 'Não informado' }}"
+               readonly>
+    </div>
+
+    <div>
+        <label>CPF</label>
+        <input type="text"
+               value="{{ $cidadao->CPF ?? 'Não informado' }}"
+               readonly>
+    </div>
+
+    <div>
+        <label>Telefone</label>
+        <input type="text"
+               value="{{ $cidadao->telefone ?? 'Não informado' }}"
+               readonly>
+    </div>
+
+    <!-- Os demais campos da ocorrência continuam abaixo -->
+
+
+
+       
+
+.status-realizado {
+    background-color: #168821 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+#situação option {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+    font-weight: 600;
+}
+<form action="{{ route('ocorrencias.update', $ocorrencia) }}"
+      method="POST"
+      class="space-y-6"
+      enctype="multipart/form-data">
+
+    @csrf
+    @method('PUT')
+
+    <!-- 1º FORM: Tipo de ocorrência -->
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            Tipo Ocorrência
+        </label>
+
+        <select id="title"
+                name="Tipo_ocorrencia"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+
+            <option value="">Selecione uma opção</option>
+
+            <option value="Buraco na via" {{ old('Tipo_ocorrencia', $ocorrencia->Tipo_ocorrencia) == 'Buraco na via' ? 'selected' : '' }}>
+                Buraco
+            </option>
+
+            <option value="Queda de árvore" {{ old('Tipo_ocorrencia', $ocorrencia->Tipo_ocorrencia) == 'Queda de árvore' ? 'selected' : '' }}>
+                Queda de árvore
+            </option>
+
+            <option value="Luz do poste queimada" {{ old('Tipo_ocorrencia', $ocorrencia->Tipo_ocorrencia) == 'Luz do poste queimada' ? 'selected' : '' }}>
+                Luz do poste queimada
+            </option>
+
+            <option value="Acumulo de Lixo" {{ old('Tipo_ocorrencia', $ocorrencia->Tipo_ocorrencia) == 'Acumulo de Lixo' ? 'selected' : '' }}>
+                Acúmulo de lixo
+            </option>
+        </select>
+    </div>
+
+    <!-- Descrição -->
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            Descrição
+        </label>
+
+        <input type="text"
+               id="descricao_problema"
+               name="descricao_problema"
+               value="{{ old('descricao_problema', $ocorrencia->descricao_problema) }}"
+               required
+               maxlength="50"
+               class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+    </div>
+
+    <!-- Prioridade -->
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            Prioridade
+        </label>
+
+        <select id="prioridade_problema"
+                name="prioridade_problema"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+
+            <option value="">Selecione uma opção</option>
+
+            <option value="Baixa" {{ old('prioridade_problema', $ocorrencia->prioridade_problema) == 'Baixa' ? 'selected' : '' }}>
+                Baixa
+            </option>
+
+            <option value="Media" {{ old('prioridade_problema', $ocorrencia->prioridade_problema) == 'Media' ? 'selected' : '' }}>
+                Média
+            </option>
+
+            <option value="Alta" {{ old('prioridade_problema', $ocorrencia->prioridade_problema) == 'Alta' ? 'selected' : '' }}>
+                Alta
+            </option>
+        </select>
+    </div>
+
+    <!-- CEP -->
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            CEP
+        </label>
+
+        <input type="text"
+               id="CEP"
+               name="CEP"
+               value="{{ old('CEP', $ocorrencia->CEP) }}"
+               required
+               maxlength="9"
+               placeholder="00000-000"
+               class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+    </div>
+
+    <!-- 2º FORM: Rua -->
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            Rua
+        </label>
+
+        <input type="text"
+               id="logradouro"
+               name="Rua"
+               value="{{ old('Rua', $ocorrencia->Rua) }}"
+               required
+               readonly
+               class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+    </div>
+
+    <!-- Continue com os demais campos do formulário -->
 
         #map {
             height: 350px;
@@ -68,12 +224,18 @@
     <header class="bg-[#071D41] text-white border-b border-slate-800">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
             <div>
+
                 <a href="{{ url('/') }}" class="text-2xl font-extrabold tracking-tight text-white block leading-none text-decoration-none">
                     SAZU
                 </a>
                 <span class="text-xs text-slate-300 block mt-1">
                     Sistema de Auxílio à Zeladoria Urbana — Gestão de Ocorrências
                 </span>
+
+                <label class="block text-sm font-medium text-gray-700 mb-1">Cidade</label>
+                <input type="text" id="localidade" name="Cidade" value="{{ old('Cidade', $ocorrencia->Cidade) }}" required 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"readonly>
+
             </div>
 
             <a href="{{ route('cidadaos.index') }}"
@@ -458,25 +620,111 @@
     <script>
         const inputSituacao = document.getElementById("situação");
 
-        if (inputSituacao) {
-            function atualizarCorStatus() {
-                const statusTexto = inputSituacao.value.trim();
+<script>
+    // Atualização das cores do campo Situação
+    if (inputSituacao) {
+        function atualizarCorStatus() {
+            const statusTexto = inputSituacao.value.trim();
 
-                inputSituacao.classList.remove("status-analise", "status-andamento", "status-realizado");
+            inputSituacao.classList.remove(
+                "status-analise",
+                "status-andamento",
+                "status-realizado"
+            );
 
-                if (statusTexto === "Em análise") {
-                    inputSituacao.classList.add("status-analise");
-                } else if (statusTexto === "Reparo em Andamento") {
-                    inputSituacao.classList.add("status-andamento");
-                } else if (statusTexto === "Reparo Realizado") {
-                    inputSituacao.classList.add("status-realizado");
-                }
+            if (statusTexto === "Em análise") {
+                inputSituacao.classList.add("status-analise");
+            } else if (statusTexto === "Reparo em Andamento") {
+                inputSituacao.classList.add("status-andamento");
+            } else if (statusTexto === "Reparo Realizado") {
+                inputSituacao.classList.add("status-realizado");
+            }
+        }
+
+        atualizarCorStatus();
+        inputSituacao.addEventListener("change", atualizarCorStatus);
+        inputSituacao.addEventListener("input", atualizarCorStatus);
+    }
+</script>
+
+<!-- Validação e formatação do CEP -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const inputCEP = document.getElementById('CEP');
+
+    // Verifica se o campo CEP existe
+    if (!inputCEP) return;
+
+    // Formatação automática e bloqueio de letras
+    inputCEP.addEventListener('input', function () {
+
+        let cep = this.value.replace(/\D/g, '');
+
+        cep = cep.substring(0, 8);
+
+        if (cep.length > 5) {
+            cep = cep.substring(0, 5) + '-' + cep.substring(5);
+        }
+
+        this.value = cep;
+
+        // Limpa mensagens anteriores
+        this.setCustomValidity('');
+    });
+
+    // Consulta e validação do CEP
+    inputCEP.addEventListener('blur', async function () {
+
+        const cep = this.value.replace(/\D/g, '');
+
+        if (cep.length === 0) {
+            this.setCustomValidity('');
+            return;
+        }
+
+        if (cep.length !== 8) {
+            this.setCustomValidity('COMPLETE O CAMPO');
+            this.reportValidity();
+            return;
+        }
+
+        try {
+
+            const resposta = await fetch(
+                `https://viacep.com.br/ws/${cep}/json/`
+            );
+
+            if (!resposta.ok) {
+                throw new Error('Falha na consulta');
             }
 
-            atualizarCorStatus();
-            inputSituacao.addEventListener("change", atualizarCorStatus);
-            inputSituacao.addEventListener("input", atualizarCorStatus);
+            const dados = await resposta.json();
+
+            if (dados.erro) {
+                this.setCustomValidity('CEP NÃO ENCONTRADO');
+                this.reportValidity();
+                return;
+            }
+
+            this.setCustomValidity('');
+
+            // Preenche os campos do formulário
+            document.getElementById('logradouro').value = dados.logradouro || '';
+            document.getElementById('bairro').value = dados.bairro || '';
+            document.getElementById('localidade').value = dados.localidade || '';
+
+        } catch (erro) {
+
+            this.setCustomValidity('ERRO AO CONSULTAR O CEP');
+            this.reportValidity();
+
         }
-    </script>
+
+    });
+
+});
+</script>
+
 </body>
 </html>

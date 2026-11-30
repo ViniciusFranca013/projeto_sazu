@@ -5,12 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAZU — Editar Ocorrência</title>
 
-    <!-- Fonte Institucional (Public Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Título da página -->
+<title>Visualizar ocorrência</title>
 
-    <!-- Tailwind, Bootstrap (Modal) & Leaflet -->
+<!-- Fonte Institucional (Public Sans) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    .fonte-modal {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        padding-bottom: 12px;
+    }
+
+    .status-analise {
+        background-color: #fa7c4a;
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    .status-andamento {
+        background-color: #4a7ffa;
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    .status-realizado {
+        background-color: #69d969;
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    #situação option {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+</style>
+
+<!-- Tailwind, Bootstrap (Modal) e Leaflet -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -27,11 +64,29 @@
             padding-bottom: 12px;
         }
 
-        .status-analise {
-            background-color: #B45309 !important;
-            color: #FFFFFF !important;
-            font-weight: 700 !important;
-        }
+<style>
+    .status-analise {
+        background-color: #B45309 !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+    }
+</style>
+
+<!-- Início do card -->
+<div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-lg shadow-md">
+
+    <div class="flex justify-between items-center mb-6">
+
+        <h1 class="text-2xl font-bold text-gray-900">
+            Visualização Ocorrência
+        </h1>
+
+        <a href="{{ route('cidadaos.index') }}"
+           class="text-gray-600 hover:text-gray-900 underline text-sm transition">
+            Voltar à página
+        </a>
+
+    </div>
 
         .status-andamento {
             background-color: #1351B4 !important;
@@ -54,9 +109,63 @@
         }
     </style>
 </head>
+
 <body class="bg-[#F8FAFC] text-[#071D41] font-sans min-h-screen flex flex-col">
+
     <!-- Faixa Superior Institucional -->
     <div class="h-1.5 w-full bg-gradient-to-r from-[#071D41] via-[#1351B4] to-[#168821]"></div>
+
+    <form action="{{ route('ocorrencias.update', $ocorrencia) }}"
+          method="POST"
+          class="space-y-6"
+          enctype="multipart/form-data">
+
+        @csrf
+        @method('PUT')
+
+        <!-- 1° FORM -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Tipo Ocorrência</label>
+            <input type="text" id="Tipo_ocorrencia" name="Tipo_ocorrencia"
+                value="{{ old('Tipo_ocorrencia', $ocorrencia->Tipo_ocorrencia) }}"
+                required readonly
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
+            <input type="text" id="descrição_problema" name="descricao_problema"
+                value="{{ old('descricao_problema', $ocorrencia->descricao_problema) }}"
+                required readonly
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                maxlength="50">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Prioridade</label>
+            <input type="text" id="prioridade_problema" name="prioridade_problema"
+                value="{{ old('prioridade_problema', $ocorrencia->prioridade_problema) }}"
+                required readonly
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
+            <input type="text" id="CEP" name="CEP"
+                value="{{ old('CEP', $ocorrencia->CEP) }}"
+                required readonly
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                maxlength="9">
+        </div>
+
+        <!-- 2° FORM -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Rua</label>
+            <input type="text" id="title" name="Rua"
+                value="{{ old('Rua', $ocorrencia->Rua) }}"
+                required readonly
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+        </div>
 
     <!-- Cabeçalho -->
     <header class="bg-[#071D41] text-white border-b border-slate-800">
@@ -65,6 +174,7 @@
                 <a href="{{ url('/') }}" class="text-2xl font-extrabold tracking-tight text-white block leading-none text-decoration-none">
                     SAZU
                 </a>
+
                 <span class="text-xs text-slate-300 block mt-1">
                     Sistema de Auxílio à Zeladoria Urbana
                 </span>
@@ -80,13 +190,63 @@
     <!-- Conteúdo Principal -->
     <main class="flex-grow py-8 px-4 sm:px-6">
         <div class="max-w-3xl mx-auto bg-white border border-slate-200 p-6 sm:p-8 rounded-xl shadow-md">
+
             <div class="border-b border-slate-200 pb-4 mb-6">
                 <h1 class="text-2xl font-extrabold text-[#071D41] mb-0">
                     Detalhes e Edição da Ocorrência #{{ $ocorrencia->Id_reclamacao }}
                 </h1>
+
                 <p class="text-sm text-slate-700 mt-1 mb-0">
                     Confira os dados da ocorrência, ajuste a localização no mapa se necessário e salve as alterações.
                 </p>
+            </div>
+
+            <!-- Formulário de atualização -->
+            <form action="{{ route('ocorrencias.update', $ocorrencia) }}"
+                  method="POST"
+                  class="space-y-6"
+                  enctype="multipart/form-data">
+
+                @csrf
+                @method('PUT')
+
+                <!-- Mantenha aqui os campos anteriores:
+                     Tipo de Ocorrência, Descrição, Prioridade,
+                     CEP e Rua. -->
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Numero</label>
+                    <input type="text" id="Numero" name="Numero"
+                        value="{{ old('Numero', $ocorrencia->Numero) }}"
+                        required readonly
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                        maxlength="5">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Bairro</label>
+                    <input type="text" id="bairro" name="bairro"
+                        value="{{ old('bairro', $ocorrencia->bairro) }}"
+                        required readonly
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <!-- 3° FORM -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Cidade</label>
+                    <input type="text" id="Cidade" name="Cidade"
+                        value="{{ old('Cidade', $ocorrencia->Cidade) }}"
+                        required readonly
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Situação</label>
+                    <input type="text" id="situação" name="situação"
+                        value="{{ old('situação', $ocorrencia->situação) }}"
+                        required readonly
+                        class="valor w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition status-celula">
+                </div>
             </div>
 
             @if($errors->any())
