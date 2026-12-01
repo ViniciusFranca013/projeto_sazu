@@ -42,7 +42,7 @@
                 </span>
             </div>
 
-            <a href="{{ route('posts.index') }}"
+            <a href="{{ route('auth.login') }}"
                class="inline-flex items-center px-4 py-2 rounded-md bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
                 &larr; Voltar
             </a>
