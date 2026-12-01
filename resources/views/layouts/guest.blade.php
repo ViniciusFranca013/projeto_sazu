@@ -1,3 +1,4 @@
+```blade
 <!DOCTYPE html>
 <html lang="pt-BR">
     <head>
@@ -19,6 +20,7 @@
             body {
                 font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
             }
+
             /* Garante fundo branco e texto escuro mesmo com preenchimento automático do navegador */
             input:-webkit-autofill,
             input:-webkit-autofill:hover,
@@ -27,28 +29,27 @@
                 -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
                 transition: background-color 5000s ease-in-out 0s;
             }
-
-            tit
         </style>
     </head>
-    <body class="min-h-screen flex flex-col bg-cover bg-center bg-no-repeat"
-      style="background-image: url('{{ asset('images/fundo-login.jpg') }}');">
+
+    <body class="min-h-screen flex flex-col bg-white">
+
         <!-- Faixa Superior Institucional -->
         <div class="h-1.5 w-full bg-gradient-to-r from-[#071D41] via-[#1351B4] to-[#168821]"></div>
 
         <main class="flex-grow flex flex-col justify-center items-center px-4 py-8 sm:py-12">
-            <!-- Identidade SAZU + Espaço Reservado -->
+
+            <!-- Identidade SAZU -->
             <div class="w-full max-w-md flex flex-col items-center text-center mb-6">
                 <a href="{{ url('/') }}" class="mb-4 block">
-                    <span class="text-3xl font-extrabold tracking-tight text-white block leading-none">
+                    <span class="text-3xl font-extrabold tracking-tight text-[#071D41] block leading-none">
                         SAZU
                     </span>
-                    <span class="text-xs sm:text-sm text-white font-medium block mt-1">
+
+                    <span class="text-xs sm:text-sm text-slate-700 font-medium block mt-1">
                         Sistema de Auxílio à Zeladoria Urbana
                     </span>
                 </a>
-
-                
             </div>
 
             <!-- Cartão Principal do Formulário -->
@@ -56,14 +57,19 @@
                 {{ $slot }}
             </div>
 
-            <!-- Link de Retorno ao Início -->
-            
         </main>
 
         <!-- Rodapé Discreto -->
         <footer class="bg-[#071D41] text-white text-xs py-4 px-4 text-center">
-            <p class="font-semibold text-white">SAZU — Sistema de Auxílio à Zeladoria Urbana</p>
-            <p class="text-slate-200 mt-0.5">Projeto Integrador de Engenharia da Computação — UNISO</p>
+            <p class="font-semibold text-white">
+                SAZU — Sistema de Auxílio à Zeladoria Urbana
+            </p>
+
+            <p class="text-slate-200 mt-0.5">
+                Projeto Integrador de Engenharia da Computação — UNISO
+            </p>
         </footer>
+
     </body>
 </html>
+```
