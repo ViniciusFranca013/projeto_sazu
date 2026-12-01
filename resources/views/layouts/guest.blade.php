@@ -1,75 +1,92 @@
-```blade
-<!DOCTYPE html>
-<html lang="pt-BR">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<x-guest-layout>
+    <div class="mb-5 border-b border-slate-200 pb-3">
+        <center><h1 class="text-xl font-bold text-[#071D41]">Acesse sua conta</h1></center>
+        <center><p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+            Faça seu cadastro para registrar ocorrências!
+        </p></center>
+    </div>
 
-        <title>{{ config('app.name', 'SAZU') }} — Sistema de Auxílio à Zeladoria Urbana</title>
+    <!-- Status da Sessão -->
+    @if (session('status'))
+        <div class="mb-4 rounded-md bg-green-50 border border-green-200 p-3 text-sm font-semibold text-[#168821]">
+            {{ session('status') }}
+        </div>
+    @endif
+    <form method="POST" action="{{ route('login') }}">
+    @csrf
 
-        <!-- Fonte Institucional (Padrão Gov.br: Public Sans) -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <!-- Endereço de E-mail -->
+        <div>
+            <label for="email" class="block text-[#071D41] font-bold text-sm">
+                E-mail
+            </label>
+            <input
+                id="email"
+                class="block mt-1.5 w-full rounded-md border border-slate-400 bg-white px-3.5 py-2.5 text-slate-900 font-medium placeholder:text-slate-400 focus:border-[#1351B4] focus:ring-2 focus:ring-[#1351B4]/20 focus:outline-none text-sm"
+                type="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+                autofocus
+                autocomplete="username"
+                placeholder="seu.email@exemplo.com"
+            />
+            @if ($errors->get('email'))
+                <ul class="mt-1.5 text-xs font-semibold text-red-600 space-y-1">
+                    @foreach ((array) $errors->get('email') as $message)
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <!-- Senha -->
+        <div class="mt-4">
+            <label for="password" class="block text-[#071D41] font-bold text-sm">
+                Senha
+            </label>
+            <input
+                id="password"
+                class="block mt-1.5 w-full rounded-md border border-slate-400 bg-white px-3.5 py-2.5 text-slate-900 font-medium placeholder:text-slate-400 focus:border-[#1351B4] focus:ring-2 focus:ring-[#1351B4]/20 focus:outline-none text-sm"
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+            />
+            @if ($errors->get('password'))
+                <ul class="mt-1.5 text-xs font-semibold text-red-600 space-y-1">
+                    @foreach ((array) $errors->get('password') as $message)
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
 
-        <style>
-            body {
-                font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
-            }
-
-            /* Garante fundo branco e texto escuro mesmo com preenchimento automático do navegador */
-            input:-webkit-autofill,
-            input:-webkit-autofill:hover,
-            input:-webkit-autofill:focus {
-                -webkit-text-fill-color: #0f172a !important;
-                -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
-                transition: background-color 5000s ease-in-out 0s;
-            }
-        </style>
-    </head>
-
-    <body class="min-h-screen flex flex-col bg-white">
-
-        <!-- Faixa Superior Institucional -->
-        <div class="h-1.5 w-full bg-gradient-to-r from-[#071D41] via-[#1351B4] to-[#168821]"></div>
-
-        <main class="flex-grow flex flex-col justify-center items-center px-4 py-8 sm:py-12">
-
-            <!-- Identidade SAZU -->
-            <div class="w-full max-w-md flex flex-col items-center text-center mb-6">
-                <a href="{{ url('/') }}" class="mb-4 block">
-                    <span class="text-3xl font-extrabold tracking-tight text-[#071D41] block leading-none">
-                        SAZU
-                    </span>
-
-                    <span class="text-xs sm:text-sm text-slate-700 font-medium block mt-1">
-                        Sistema de Auxílio à Zeladoria Urbana
-                    </span>
+        <!-- Ações -->
+        <div class="pt-4 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+            @if (Route::has('cidadaos.create'))
+                <a
+                    class="text-center sm:text-left font-bold text-xs uppercase tracking-wider text-[#1351B4] hover:text-[#071D41] hover:underline py-2 transition"
+                    href="{{ route('cidadaos.create') }}"
+                >
+                    Fazer meu cadastro
                 </a>
-            </div>
+            @elseif (Route::has('register'))
+                <a
+                    class="text-center sm:text-left font-bold text-xs uppercase tracking-wider text-[#1351B4] hover:text-[#071D41] hover:underline py-2 transition"
+                    href="{{ route('register') }}"
+                >
+                    Fazer meu cadastro
+                </a>
+            @endif
 
-            <!-- Cartão Principal do Formulário -->
-            <div class="w-full sm:max-w-md px-6 py-6 bg-white border border-slate-200 shadow-md overflow-hidden rounded-lg">
-                {{ $slot }}
-            </div>
-
-        </main>
-
-        <!-- Rodapé Discreto -->
-        <footer class="bg-[#071D41] text-white text-xs py-4 px-4 text-center">
-            <p class="font-semibold text-white">
-                SAZU — Sistema de Auxílio à Zeladoria Urbana
-            </p>
-
-            <p class="text-slate-200 mt-0.5">
-                Projeto Integrador de Engenharia da Computação — UNISO
-            </p>
-        </footer>
-
-    </body>
-</html>
-```
+            <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex justify-center items-center bg-[#1351B4] hover:bg-[#0C326F] active:bg-[#071D41]
+                 text-white font-bold px-6 py-2.5 rounded-md text-sm shadow-xs transition cursor-pointer">
+                {{ __('Entrar') }}
+            </button>
+        </div>
+    </form>
+</x-guest-layout>
