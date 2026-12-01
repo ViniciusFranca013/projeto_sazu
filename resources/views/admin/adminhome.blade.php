@@ -81,7 +81,7 @@
                     @csrf
                     <button type="submit"
                             class="inline-flex items-center px-4 py-2 rounded-md bg-white/10 hover:bg-red-700 text-white text-sm font-semibold transition cursor-pointer">
-                        Sair da página
+                        Sair da páginas
                     </button>
                 </form>
             </div>
