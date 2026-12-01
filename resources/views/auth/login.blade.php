@@ -1,8 +1,8 @@
 <x-guest-layout>
     <div class="mb-5 border-b border-slate-200 pb-3">
-        <h1 class="text-xl font-bold text-[#071D41]">Acessar o Sistema</h1>
+        <center><h1 class="text-xl font-bold text-[#071D41]">Acesse sua conta</h1></center>
         <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
-            Informe seu e-mail e senha para registrar ou acompanhar ocorrências.
+            Informe seu e-mail e CPF para registrar ou acompanhar ocorrências.
         </p>
     </div>
 
@@ -12,17 +12,6 @@
             {{ session('status') }}
         </div>
     @endif
-
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('CPF')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
 
         <!-- Endereço de E-mail -->
         <div>
