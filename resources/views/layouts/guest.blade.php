@@ -32,7 +32,7 @@
         </style>
     </head>
 
-    <body class="min-h-screen flex flex-col bg-white">
+    <body class="font-sans bg-[#F8FAFC] text-[#071D41] antialiased min-h-screen flex flex-col justify-between">
 
         <!-- Faixa Superior Institucional -->
         <div class="h-1.5 w-full bg-gradient-to-r from-[#071D41] via-[#1351B4] to-[#168821]"></div>
@@ -42,10 +42,9 @@
             <!-- Identidade SAZU -->
             <div class="w-full max-w-md flex flex-col items-center text-center mb-6">
                 <a href="{{ url('/') }}" class="mb-4 block">
-                    <span class="text-3xl font-extrabold tracking-tight text-[#071D41] block leading-none">
+                   <span class="text-3xl font-extrabold tracking-tight text-[#071D41] block leading-none">
                         SAZU
                     </span>
-
                     <span class="text-xs sm:text-sm text-slate-700 font-medium block mt-1">
                         Sistema de Auxílio à Zeladoria Urbana
                     </span>
@@ -72,4 +71,3 @@
 
     </body>
 </html>
-```
