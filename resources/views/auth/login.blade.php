@@ -81,9 +81,9 @@
 
             <button
                 type="submit"
-                class="w-full sm:w-auto inline-flex justify-center items-center bg-[#1351B4] hover:bg-[#0C326F] active:bg-[#071D41] text-white font-bold px-6 py-2.5 rounded-md text-sm shadow-xs transition cursor-pointer"
-            >
-                Entrar
+                class="w-full sm:w-auto inline-flex justify-center items-center bg-[#1351B4] hover:bg-[#0C326F] active:bg-[#071D41]
+                 text-white font-bold px-6 py-2.5 rounded-md text-sm shadow-xs transition cursor-pointer">
+                {{ __('Entrar') }}
             </button>
         </div>
     </form>
