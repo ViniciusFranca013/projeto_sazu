@@ -27,21 +27,23 @@
                 -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
                 transition: background-color 5000s ease-in-out 0s;
             }
+
+            tit
         </style>
     </head>
-    <body class="min-h-screen bg-cover bg-center bg-no-repeat"
+    <body class="min-h-screen flex flex-col bg-cover bg-center bg-no-repeat"
       style="background-image: url('{{ asset('images/fundo-login.jpg') }}');">
         <!-- Faixa Superior Institucional -->
         <div class="h-1.5 w-full bg-gradient-to-r from-[#071D41] via-[#1351B4] to-[#168821]"></div>
 
-        <div class="flex-grow flex flex-col justify-center items-center px-4 py-8 sm:py-12">
+        <main class="flex-grow flex flex-col justify-center items-center px-4 py-8 sm:py-12">
             <!-- Identidade SAZU + Espaço Reservado -->
             <div class="w-full max-w-md flex flex-col items-center text-center mb-6">
                 <a href="{{ url('/') }}" class="mb-4 block">
-                    <span class="text-3xl font-extrabold tracking-tight text-[#071D41] block leading-none">
+                    <span class="text-3xl font-extrabold tracking-tight text-white block leading-none">
                         SAZU
                     </span>
-                    <span class="text-xs sm:text-sm text-slate-700 font-medium block mt-1">
+                    <span class="text-xs sm:text-sm text-white font-medium block mt-1">
                         Sistema de Auxílio à Zeladoria Urbana
                     </span>
                 </a>
@@ -56,7 +58,7 @@
 
             <!-- Link de Retorno ao Início -->
             
-        </div>
+        </main>
 
         <!-- Rodapé Discreto -->
         <footer class="bg-[#071D41] text-white text-xs py-4 px-4 text-center">
