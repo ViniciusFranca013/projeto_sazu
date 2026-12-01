@@ -45,14 +45,7 @@
                     </span>
                 </a>
 
-                <div class="w-full rounded-lg border-2 border-dashed border-slate-300 bg-white px-4 py-3 text-center shadow-2xs">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-[#1351B4] bg-blue-50 px-2.5 py-0.5 rounded-full inline-block mb-1">
-                        Identidade Local
-                    </span>
-                    <p class="text-xs sm:text-sm font-medium text-slate-800">
-                        Espaço reservado a imagem da respectiva prefeitura da cidade
-                    </p>
-                </div>
+                
             </div>
 
             <!-- Cartão Principal do Formulário -->
