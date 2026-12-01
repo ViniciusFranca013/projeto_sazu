@@ -278,7 +278,7 @@
                 <!-- Envio -->
                 <div class="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-end gap-3">
 
-                    <a href="{{ route('posts.index') }}"
+                    <a href="{{ route('login') }}"
                        class="inline-flex justify-center items-center px-5 py-2.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm transition">
                         Cancelar
                     </a>
