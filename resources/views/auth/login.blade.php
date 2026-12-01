@@ -1,9 +1,9 @@
 <x-guest-layout>
     <div class="mb-5 border-b border-slate-200 pb-3">
         <center><h1 class="text-xl font-bold text-[#071D41]">Acesse sua conta</h1></center>
-        <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+        <center><p class="text-xs sm:text-sm text-slate-700 mt-0.5">
             Faça seu cadastro para registar ocorrências!
-        </p>
+        </p></center>
     </div>
 
     <!-- Status da Sessão -->
