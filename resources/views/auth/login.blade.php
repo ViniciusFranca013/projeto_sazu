@@ -41,7 +41,7 @@
         </div>
 
         <!-- Senha -->
-        <div>
+        <div class="mt-4">
             <label for="password" class="block text-[#071D41] font-bold text-sm">
                 Senha
             </label>
@@ -64,7 +64,7 @@
         </div>
 
         <!-- Ações -->
-        <div class="pt-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="pt-4 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
             @if (Route::has('cidadaos.create'))
                 <a
                     class="text-center sm:text-left font-bold text-xs uppercase tracking-wider text-[#1351B4] hover:text-[#071D41] hover:underline py-2 transition"
