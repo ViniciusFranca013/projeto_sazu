@@ -54,11 +54,7 @@
             </div>
 
             <!-- Link de Retorno ao Início -->
-            <div class="mt-5 text-center">
-                <a href="{{ url('/') }}" class="text-xs sm:text-sm font-semibold text-[#1351B4] hover:text-[#071D41] hover:underline transition">
-                    &larr; Voltar para a página inicial
-                </a>
-            </div>
+            
         </div>
 
         <!-- Rodapé Discreto -->
