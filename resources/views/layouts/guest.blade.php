@@ -29,7 +29,8 @@
             }
         </style>
     </head>
-    <body class="font-sans bg-[#F8FAFC] text-[#071D41] antialiased min-h-screen flex flex-col justify-between">
+    <body class="min-h-screen bg-cover bg-center bg-no-repeat"
+      style="background-image: url('{{ asset('images/fundo-login.jpg') }}');">
         <!-- Faixa Superior Institucional -->
         <div class="h-1.5 w-full bg-gradient-to-r from-[#071D41] via-[#1351B4] to-[#168821]"></div>
 
