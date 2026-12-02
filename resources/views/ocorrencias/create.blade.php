@@ -125,6 +125,7 @@
                                    name="CEP"
                                    value="{{ old('CEP') }}"
                                    required
+                                   inputmode="numeric"
                                    maxlength="9"
                                    placeholder="00000-000"
                                    class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium placeholder:text-slate-400 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm">
@@ -672,6 +673,39 @@
             mapa.on('click', function (evento) {
                 definirLocalizacao(evento.latlng.lat, evento.latlng.lng, null, 'Local selecionado no mapa. Buscando CEP...', true);
             });
+            // Impedir o envio se nenhuma localização tiver sido selecionada
+const formulario = document.querySelector('form');
+const erroLocalizacao = document.getElementById('erro-localizacao');
+
+formulario.addEventListener('submit', function (evento) {
+
+    const latitude = campoLatitude.value.trim();
+    const longitude = campoLongitude.value.trim();
+
+    if (latitude === '' || longitude === '') {
+        evento.preventDefault();
+
+        erroLocalizacao.classList.remove('hidden');
+
+        erroLocalizacao.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+
+        status.textContent =
+            'Selecione a localização da ocorrência no mapa antes de continuar.';
+
+        return;
+    }
+
+    erroLocalizacao.classList.add('hidden');
+});
+
+// Ocultar o aviso quando o usuário selecionar um ponto no mapa
+mapa.on('click', function () {
+    erroLocalizacao.classList.add('hidden');
+});
+            
 
             if (botao) {
                 botao.addEventListener('click', function () {
