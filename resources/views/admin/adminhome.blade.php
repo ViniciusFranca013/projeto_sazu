@@ -181,130 +181,84 @@
              </div>
 
             <!-- Tabela de Ocorrências -->
+            
+            <!-- Relação de Ocorrências -->
             <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+
                 <div class="mb-4">
-                    <h2 class="text-lg font-extrabold text-[#071D41] mb-0.5">Relação de Ocorrências</h2>
+                    <h2 class="text-lg font-extrabold text-[#071D41] mb-0.5">
+                        Relação de Ocorrências
+                    </h2>
+
                     <p class="text-sm text-slate-700 font-medium mb-0">
-                        Acompanhe o status, a prioridade, a foto e as ações disponíveis para cada registro.
+                        Acompanhe as ocorrências registradas, suas fotos e informações.
                     </p>
                 </div>
 
-                <div class="table-responsive">
-                    <table class="table table-bordered table-hover align-middle mb-0 text-sm">
-                        <thead class="table-light text-[#071D41]">
-                            <tr>
-                                <th class="fw-bold">ID</th>
-                                <th class="fw-bold">Ocorrência</th>
-                                <th class="fw-bold">Situação</th>
-                                <th class="fw-bold">Prioridade</th>
-                                <th class="fw-bold">Foto</th>
-                                <th class="fw-bold">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @if (count($ocorrencias_admin) > 0)
-                                @foreach ($ocorrencias_admin as $ocorrencia)
-                                    <tr>
-                                        <td class="fw-bold text-slate-900">
-                                            {{ $ocorrencia->Id_reclamacao }}
-                                        </td>
-                                        <td class="fw-semibold text-slate-900">
-                                            {{ $ocorrencia->Tipo_ocorrencia }}
-                                        </td>
-                                        <td class="fw-medium text-slate-800">
-                                            {{ $ocorrencia->situação }}
-                                        </td>
-                                        <td class="fw-medium text-slate-800">
-                                            {{ $ocorrencia->prioridade_problema }}
-                                        </td>
-                                        <td>
-                                            <img
-                                                src="{{ route('ocorrencias.imagem', $ocorrencia->Id_reclamacao) }}"
-                                                alt="Imagem da ocorrência"
-                                                class="thumb-ocorrencia"
-                                            >
-                                        </td>
-                                        <td>
-                                            <div class="d-flex flex-wrap gap-2">
-                                                <a href="{{ route('ocorrencias.edit_admin', $ocorrencia->Id_reclamacao) }}"
-                                                   class="btn btn-primary btn-sm fw-semibold">
-                                                    Mais informações
-                                                </a>
-                                            </div>
-                                        </td>
-                                    </tr>
+                @if (count($ocorrencias_admin) > 0)
 
-                                    <!-- Modal de Exclusão -->
-                                    <div class="modal fade"
-                                         id="modalExcluir{{ $ocorrencia->Id_reclamacao }}"
-                                         tabindex="-1"
-                                         aria-labelledby="modalLabel{{ $ocorrencia->Id_reclamacao }}"
-                                         aria-hidden="true">
-                                        <div class="modal-dialog modal-dialog-centered">
-                                            <div class="modal-content border-0 shadow">
-                                                <div class="modal-header bg-red-50 text-red-800 border-bottom">
-                                                    <h3 class="modal-title fs-5 fw-bold"
-                                                        id="modalLabel{{ $ocorrencia->Id_reclamacao }}">
-                                                        Confirmar Exclusão
-                                                    </h3>
-                                                    <button type="button"
-                                                            class="btn-close"
-                                                            data-bs-dismiss="modal"
-                                                            aria-label="Fechar">
-                                                    </button>
-                                                </div>
+                    <div class="ocorrencias-grid">
 
-                                                <div class="modal-body py-4">
-                                                    <div class="imagem-modal text-center mb-3">
-                                                        <img
-                                                            src="{{ route('ocorrencias.imagem', $ocorrencia->Id_reclamacao) }}"
-                                                            alt="Imagem da ocorrência"
-                                                        >
-                                                    </div>
+                        @foreach ($ocorrencias_admin as $ocorrencia)
 
-                                                    <div class="fonte-modal text-center text-slate-900">
-                                                        <p class="fw-semibold mb-1">
-                                                            Você tem certeza que deseja excluir a ocorrência:
-                                                        </p>
-                                                        <span class="palavra">
-                                                            {{ $ocorrencia->Tipo_ocorrencia }}
-                                                        </span>?
-                                                    </div>
-                                                </div>
+                            <article class="ocorrencia-card">
 
-                                                <div class="modal-footer bg-light">
-                                                    <button type="button"
-                                                            class="btn btn-secondary fw-semibold"
-                                                            data-bs-dismiss="modal">
-                                                        Cancelar
-                                                    </button>
+                                <!-- Foto -->
+                                <img
+                                    src="{{ route('ocorrencias.imagem', $ocorrencia->Id_reclamacao) }}"
+                                    alt="Foto da ocorrência"
+                                    loading="lazy"
+                                >
 
-                                                    <form action="{{ route('ocorrencias.destroy', $ocorrencia->Id_reclamacao) }}"
-                                                          method="POST"
-                                                          class="d-inline">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit"
-                                                                class="btn btn-danger fw-bold">
-                                                            Excluir
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            @else
-                                <tr>
-                                    <td colspan="6" class="text-center py-4 text-slate-700 font-semibold">
-                                        Nenhuma ocorrência encontrada.
-                                    </td>
-                                </tr>
-                            @endif
-                        </tbody>
-                    </table>
-                </div>
+                                <!-- Informações -->
+                                <div class="ocorrencia-card-conteudo">
+
+                                    <p>
+                                        <strong>ID:</strong>
+                                        {{ $ocorrencia->Id_reclamacao }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Ocorrência:</strong>
+                                        {{ $ocorrencia->Tipo_ocorrencia }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Situação:</strong>
+                                        {{ $ocorrencia->situação }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Prioridade:</strong>
+                                        {{ $ocorrencia->prioridade_problema }}
+                                    </p>
+
+                                    <!-- Botão -->
+                                    <a
+                                        href="{{ route('ocorrencias.edit_admin', $ocorrencia->Id_reclamacao) }}"
+                                        class="ocorrencia-card-botao"
+                                    >
+                                        Visualizar ocorrência
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        @endforeach
+
+                    </div>
+
+                @else
+
+                    <div class="text-center py-5 text-slate-600 font-semibold">
+                        Nenhuma ocorrência encontrada.
+                    </div>
+
+                @endif
+
             </section>
+
         </div>
     </main>
 
@@ -611,4 +565,83 @@
     } else {
         inicializarMapaAdmin();
     }
+
+    /* Grade de ocorrências */
+.ocorrencias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* Card individual */
+.ocorrencia-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    min-width: 0;
+}
+
+/* Foto no topo */
+.ocorrencia-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Informações */
+.ocorrencia-card-conteudo {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 14px;
+}
+
+.ocorrencia-card-conteudo p {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.ocorrencia-card-conteudo strong {
+    color: #071D41;
+}
+
+/* Botão no final */
+.ocorrencia-card-botao {
+    display: block;
+    margin-top: auto;
+    padding: 10px;
+    background: #1351B4;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 7px;
+    transition: background 0.2s;
+}
+
+.ocorrencia-card-botao:hover {
+    background: #071D41;
+    color: #ffffff;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .ocorrencias-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ocorrencias-grid {
+        grid-template-columns: 1fr;
+    }
+}
 </script>
