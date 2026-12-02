@@ -390,7 +390,6 @@
 
 </div>
 
-<div id="mapa-ocorrencias"></div>
 
                 <div id="mapa-ocorrencias"></div>
             </section>
@@ -740,7 +739,7 @@
                 .trim()
                 .toLowerCase();
 
-            let corPonto = 'gray';
+            let corPonto = 'grey';
 
             if (prioridade.includes('alta')) {
                 corPonto = 'red';
