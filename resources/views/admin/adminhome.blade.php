@@ -58,6 +58,40 @@
             border: 1px solid #CBD5E1;
             z-index: 1;
         }
+
+        cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+           padding: 20px;
+          }
+
+          .card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+          }
+
+          .card h3 {
+            margin: 0 0 0.35rem;
+            color: #1e40af;
+             font-weight: bold;
+          }
+
+          .card h2 {
+            margin: 0 0 0.1rem;
+            color: #2e1474;
+            font-style: italic;
+          }
+
+          .card p {
+            margin: 0;
+            color: #475569;
+            font-size: 1.95rem;
+          }
+
     </style>
 </head>
 <body class="bg-[#F8FAFC] text-[#071D41] font-sans min-h-screen flex flex-col">
@@ -105,31 +139,7 @@
             @endif
 
             <!-- Cards de Métricas -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <article class="bg-white border border-slate-200 border-t-4 border-t-[#1351B4] rounded-xl p-5 shadow-sm text-center">
-                    <h2 class="text-sm font-bold text-[#071D41] mb-1">Total de Ocorrências</h2>
-                    <p class="text-3xl font-extrabold text-[#1351B4] my-1">0{{ $ocorrencias_aberto }}</p>
-                    <span class="text-xs font-semibold text-slate-600 block">Problemas Registrados</span>
-                </article>
-
-                <article class="bg-white border border-slate-200 border-t-4 border-t-[#FFCD07] rounded-xl p-5 shadow-sm text-center">
-                    <h2 class="text-sm font-bold text-[#071D41] mb-1">Ocorrências em Análise</h2>
-                    <p class="text-3xl font-extrabold text-[#071D41] my-1">0{{ $ocorrencias_analise }}</p>
-                    <span class="text-xs font-semibold text-slate-600 block">Pendentes de Auditoria</span>
-                </article>
-
-                <article class="bg-white border border-slate-200 border-t-4 border-t-[#071D41] rounded-xl p-5 shadow-sm text-center">
-                    <h2 class="text-sm font-bold text-[#071D41] mb-1">Obras em Andamento</h2>
-                    <p class="text-3xl font-extrabold text-[#071D41] my-1">0{{ $ocorrencias_deferido }}</p>
-                    <span class="text-xs font-semibold text-slate-600 block">Equipes em Campo</span>
-                </article>
-
-                <article class="bg-white border border-slate-200 border-t-4 border-t-[#168821] rounded-xl p-5 shadow-sm text-center">
-                    <h2 class="text-sm font-bold text-[#071D41] mb-1">Ocorrências Resolvidas</h2>
-                    <p class="text-3xl font-extrabold text-[#168821] my-1">0{{ $ocorrencias_resolvido }}</p>
-                    <span class="text-xs font-semibold text-slate-600 block">Problemas Solucionados</span>
-                </article>
-            </section>
+            
 
             <!-- Mapa de Ocorrências -->
             <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
@@ -142,6 +152,29 @@
 
                 <div id="mapa-ocorrencias"></div>
             </section>
+
+            <div class="cards">
+            <article class="card">
+              <center><h3>Total de Ocorrências</h3></center>
+              <center><p>0{{ $ocorrencias_aberto }}</p></center>
+              <center><h2>Problemas Registrados</h2></center>
+            </article>
+            <article class="card">
+              <center><h3>Ocorrências em Análise</h3></center>
+              <center><p>0{{ $ocorrencias_analise }}</p></center>
+              <center><h2>Pendentes de auditoria</h2></center>
+            </article>
+            <article class="card">
+              <center><h3>Obras em Andameto</h3></center>
+              <center><p>0{{ $ocorrencias_deferido }}</p></center>
+              <center><h2>Equipes em campo</h2></center>
+            </article>
+            <article class="card">
+              <center><h3>Ocorrências Resolvidas</h3></center>
+              <center><p>0{{ $ocorrencias_resolvido }}</p></center>
+              <center><h2>Problemas solucionados</h2></center>
+            </article>
+          </div>
 
             <!-- Tabela de Ocorrências -->
             <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
