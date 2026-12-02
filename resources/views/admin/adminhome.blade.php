@@ -101,7 +101,7 @@
     <!-- Cabeçalho -->
     @foreach($cidadaos as $item)
         <header class="bg-[#071D41] text-white border-b border-slate-800">
-            <div class="max-w-full mx-auto px-6 sm:px-8 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <a href="{{ url('/') }}" class="text-2xl font-extrabold tracking-tight text-white block leading-none text-decoration-none">
                         SAZU - PÁGINA DO ADMINISTRADOR
