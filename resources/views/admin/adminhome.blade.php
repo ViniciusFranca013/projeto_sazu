@@ -57,14 +57,18 @@
             border-radius: 12px;
             border: 1px solid #CBD5E1;
             z-index: 1;
+            box-sizing: border-box;
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1rem;
-           padding: 20px;
-          }
+            width: 100%;
+            margin: 0 auto 12px;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
           .card {
             background: #fff;
@@ -154,27 +158,27 @@
             </section>
 
             <div class="cards">
-            <article class="card">
-              <center><h3>Total de Ocorrências</h3></center>
-              <center><p>0{{ $ocorrencias_aberto }}</p></center>
-              <center><h2>Problemas Registrados</h2></center>
-            </article>
-            <article class="card">
-              <center><h3>Ocorrências em Análise</h3></center>
-              <center><p>0{{ $ocorrencias_analise }}</p></center>
-              <center><h2>Pendentes de auditoria</h2></center>
-            </article>
-            <article class="card">
-              <center><h3>Obras em Andameto</h3></center>
-              <center><p>0{{ $ocorrencias_deferido }}</p></center>
-              <center><h2>Equipes em campo</h2></center>
-            </article>
-            <article class="card">
-              <center><h3>Ocorrências Resolvidas</h3></center>
-              <center><p>0{{ $ocorrencias_resolvido }}</p></center>
-              <center><h2>Problemas solucionados</h2></center>
-            </article>
-          </div>
+                <article class="card">
+                    <center><h3>Total de Ocorrências</h3></center>
+                     <center><p>0{{ $ocorrencias_aberto }}</p></center>
+                    <center><h2>Problemas Registrados</h2></center>
+                </article>
+                <article class="card">
+                    <center><h3>Ocorrências em Análise</h3></center>
+                        <center><p>0{{ $ocorrencias_analise }}</p></center>
+                    <center><h2>Pendentes de auditoria</h2></center>
+                </article>
+                <article class="card">
+                    <center><h3>Obras em Andameto</h3></center>
+                        <center><p>0{{ $ocorrencias_deferido }}</p></center>
+                    <center><h2>Equipes em campo</h2></center>
+                </article>
+                <article class="card">
+                    <center><h3>Ocorrências Resolvidas</h3></center>
+                      <center><p>0{{ $ocorrencias_resolvido }}</p></center>
+                    <center><h2>Problemas solucionados</h2></center>
+                </article>
+             </div>
 
             <!-- Tabela de Ocorrências -->
             <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
