@@ -355,12 +355,42 @@
 
             <!-- Mapa de Ocorrências -->
             <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-                <div class="mb-4">
-                    <h2 class="text-lg font-extrabold text-[#071D41] mb-0.5">Mapa de Ocorrências</h2>
-                    <p class="text-sm text-slate-700 font-medium mb-0">
-                        Clique em um marcador para visualizar os detalhes e acessar a edição da ocorrência.
-                    </p>
-                </div>
+                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+    <div>
+        <h2 class="text-lg font-extrabold text-[#071D41] mb-0.5">
+            Mapa de Ocorrências
+        </h2>
+
+        <p class="text-sm text-slate-700 font-medium mb-0">
+            Clique em um marcador para visualizar os detalhes e acessar a edição da ocorrência.
+        </p>
+    </div>
+
+    <!-- Legenda das prioridades -->
+    <div class="d-flex flex-wrap gap-2 small fw-semibold">
+
+        <span class="badge text-bg-danger">
+            Alta prioridade
+        </span>
+
+        <span class="badge text-bg-warning text-dark">
+            Média prioridade
+        </span>
+
+        <span class="badge text-bg-primary">
+            Baixa prioridade
+        </span>
+
+        <span class="badge text-bg-secondary">
+            A definir
+        </span>
+
+    </div>
+
+</div>
+
+<div id="mapa-ocorrencias"></div>
 
                 <div id="mapa-ocorrencias"></div>
             </section>
