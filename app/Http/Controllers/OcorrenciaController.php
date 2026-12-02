@@ -146,7 +146,7 @@ private function verificarPropriedade(Ocorrencia $ocorrencia)
         'CEP' => 'required|max:255',
         'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:20048',
         'descricao_problema' => 'required|max:255',
-        'prioridade_problema' => 'required|max:255',
+        'prioridade_problema' => 'max:255',
         'bairro' => 'required|max:255',
         'situação' =>'required|max:255',
         'data_ocorrencia' => 'required|date',

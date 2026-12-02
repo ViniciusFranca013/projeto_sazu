@@ -649,10 +649,11 @@ const situacao = String(
     .trim()
     .toLowerCase();
 
-// Define a cor do marcador
-let corPonto = 'gray';
+// Define a cor padrão do marcador
+let corPonto = 'grey';
 
-if (situacao === 'a definir') {
+// Define a cor conforme a prioridade
+if (prioridade === 'a definir' || situacao === 'a definir') {
 
     corPonto = 'grey';
 

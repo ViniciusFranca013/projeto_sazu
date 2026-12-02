@@ -596,7 +596,7 @@
                     .trim()
                     .toLowerCase();
 
-                let corPonto = 'gray';
+                let corPonto = 'grey';
 
                 if (prioridade.includes('alta')) {
                     corPonto = 'red';

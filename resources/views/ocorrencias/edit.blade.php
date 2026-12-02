@@ -130,13 +130,13 @@
                     <label for="descrição_problema" class="block text-sm font-bold text-[#071D41] mb-1.5">
                         Descrição
                     </label>
-                    <input type="text"
+                    <textarea type="text"
                            id="descrição_problema"
                            name="descricao_problema"
                            value="{{ old('descrição_problema', $ocorrencia->descricao_problema) }}"
                            required
                            maxlength="50"
-                           class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm">
+        class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm resize-y">{{ old('descricao_problema', $ocorrencia->descricao_problema) }}</textarea>
                 </div>
 
                 <!-- Endereço -->
@@ -153,6 +153,7 @@
                                    name="CEP"
                                    value="{{ old('CEP', $ocorrencia->CEP) }}"
                                    required
+                                   readonly
                                    maxlength="9"
                                    class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm">
                         </div>
@@ -164,6 +165,7 @@
                             <input type="text"
                                    id="Numero"
                                    name="Numero"
+                                   readonly
                                    value="{{ old('Numero', $ocorrencia->Numero) }}"
                                    required
                                    maxlength="5"
