@@ -1,822 +1,759 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAZU — Registrar Ocorrência</title>
+    <title>Create Post</title>
 
-    <!-- Fonte Institucional (Public Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind & Leaflet -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-    <style>
-        body {
-            font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
-            background-color: #F8FAFC;
-            color: #071D41;
-        }
-    </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#071D41] font-sans min-h-screen flex flex-col">
-    <!-- Faixa Superior Institucional -->
-    <div class="h-1.5 w-full bg-gradient-to-r from-[#071D41] via-[#1351B4] to-[#168821]"></div>
 
-    <!-- Cabeçalho -->
-    <header class="bg-[#071D41] text-white border-b border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-                <a href="{{ url('/') }}" class="text-2xl font-extrabold tracking-tight text-white block leading-none">
-                    SAZU
-                </a>
-                <span class="text-xs text-slate-300 block mt-1">
-                    Sistema de Auxílio à Zeladoria Urbana
-                </span>
-            </div>
+<body class="bg-gray-100 text-gray-800 font-sans p-6">
+
+    <!-- Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Início do card -->
+    <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-lg shadow-md">
+
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-900">REGISTRAR OCORRÊNCIA</h1>
 
             <a href="{{ route('cidadaos.index') }}"
-               class="inline-flex items-center px-4 py-2 rounded-md bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
-                &larr; Voltar para o painel
+               class="text-gray-600 hover:text-gray-900 underline text-sm transition">
+                Voltar a página
             </a>
         </div>
-    </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="flex-grow py-8 px-4 sm:px-6">
-        <div class="max-w-3xl mx-auto bg-white border border-slate-200 p-6 sm:p-8 rounded-xl shadow-md">
-            <div class="border-b border-slate-200 pb-4 mb-6">
-                <h1 class="text-2xl font-extrabold text-[#071D41]">Registrar Ocorrência</h1>
-                <p class="text-sm text-slate-700 mt-1">
-                    Preencha as informações do problema urbano, informe o CEP ou marque no mapa e anexe a foto.
+        @if($errors->any())
+            <div class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded mb-6">
+                <ul class="list-disc list-inside text-sm">
+                    @foreach(array_unique($errors->all()) as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form id="form-ocorrencia"
+              action="{{ route('ocorrencias.store') }}"
+              method="POST"
+              class="space-y-6"
+              enctype="multipart/form-data">
+
+            @csrf
+
+            <div id="erro-localizacao"
+                 class="hidden bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-md">
+                Por favor, selecione a localização da ocorrência no mapa antes de enviar.
+            </div>
+
+            <!-- Tipo de ocorrência -->
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700 mb-1">
+                    Tipo Ocorrência
+                </label>
+
+                <select id="title"
+                        name="Tipo_ocorrencia"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+
+                    <option value="">Selecione uma opção</option>
+
+                    <option value="Buraco na via" {{ old('Tipo_ocorrencia') == 'Buraco na via' ? 'selected' : '' }}>
+                        Buraco
+                    </option>
+
+                    <option value="Queda de árvore" {{ old('Tipo_ocorrencia') == 'Queda de árvore' ? 'selected' : '' }}>
+                        Queda de árvore
+                    </option>
+
+                    <option value="Luz do poste queimada" {{ old('Tipo_ocorrencia') == 'Luz do poste queimada' ? 'selected' : '' }}>
+                        Luz do poste queimada
+                    </option>
+
+                    <option value="Acumulo de Lixo" {{ old('Tipo_ocorrencia') == 'Acumulo de Lixo' ? 'selected' : '' }}>
+                        Acúmulo de lixo
+                    </option>
+                </select>
+            </div>
+
+            <!-- Descrição -->
+            <div>
+                <label for="descricao_problema" class="block text-sm font-medium text-gray-700 mb-1">
+                    Descrição
+                </label>
+
+                <textarea
+                    id="descricao_problema"
+                    name="descricao_problema"
+                    required
+                    maxlength="139"
+                    rows="2"
+                    placeholder="Descreva o problema encontrado..."
+                    class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition resize-y"
+                >{{ old('descricao_problema') }}</textarea>
+
+                <p id="contador-descricao" class="text-xs text-gray-500 mt-1">
+                    0/139 caracteres
                 </p>
             </div>
 
-            @if($errors->any())
-                <div class="bg-red-50 border border-red-300 text-red-800 px-4 py-3 rounded-lg mb-6">
-                    <p class="font-bold text-sm mb-1">Verifique os campos abaixo antes de continuar:</p>
-                    <ul class="list-disc list-inside text-sm font-medium space-y-0.5">
-                        @foreach(array_unique($errors->all()) as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+            <!-- CEP -->
+            <div>
+                <label for="CEP" class="block text-sm font-medium text-gray-700 mb-1">
+                    CEP
+                </label>
+
+                <input
+                    type="text"
+                    id="CEP"
+                    name="CEP"
+                    value="{{ old('CEP') }}"
+                    required
+                    maxlength="9"
+                    inputmode="numeric"
+                    placeholder="00000-000"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                >
+            </div>
+
+            <!-- Rua -->
+            <div>
+                <label for="logradouro" class="block text-sm font-medium text-gray-700 mb-1">
+                    Rua
+                </label>
+
+                <input
+                    type="text"
+                    id="logradouro"
+                    name="Rua"
+                    value="{{ old('Rua') }}"
+                    required
+                    readonly
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                >
+            </div>
+
+            <!-- Número -->
+            <div>
+                <label for="Numero" class="block text-sm font-medium text-gray-700 mb-1">
+                    Número
+                </label>
+
+                <input
+                    type="text"
+                    id="Numero"
+                    name="Numero"
+                    value="{{ old('Numero') }}"
+                    required
+                    maxlength="5"
+                    inputmode="numeric"
+                    placeholder="Ex.: 120"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                >
+            </div>
+
+            <!-- Bairro -->
+            <div>
+                <label for="bairro" class="block text-sm font-medium text-gray-700 mb-1">
+                    Bairro
+                </label>
+
+                <input
+                    type="text"
+                    id="bairro"
+                    name="bairro"
+                    value="{{ old('bairro') }}"
+                    required
+                    readonly
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                >
+            </div>
+
+            <!-- Cidade -->
+            <div>
+                <label for="localidade" class="block text-sm font-medium text-gray-700 mb-1">
+                    Cidade
+                </label>
+
+                <input
+                    type="text"
+                    id="localidade"
+                    name="Cidade"
+                    value="{{ old('Cidade') }}"
+                    required
+                    readonly
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                >
+            </div>
+
+            <!-- Localização GPS -->
+            <div class="mb-4">
+
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Localização da ocorrência
+                </label>
+
+                <button
+                    type="button"
+                    id="btn-localizar"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
+                >
+                    Obter minha localização pelo GPS
+                </button>
+
+                <p id="status-localizacao" class="mt-2 text-sm text-gray-600">
+                    Clique no botão para informar a localização.
+                </p>
+
+                <input type="hidden"
+                       name="latitude"
+                       id="latitude"
+                       value="{{ old('latitude') }}">
+
+                <input type="hidden"
+                       name="longitude"
+                       id="longitude"
+                       value="{{ old('longitude') }}">
+
+            </div>
+
+            <!-- Mapa -->
+            <div
+                id="mapa-cadastro-ocorrencia"
+                style="height: 350px; width: 100%; border-radius: 8px; margin-top: 15px;"
+            ></div>
+
+            <p class="mt-2 text-sm text-gray-600">
+                Arraste o marcador ou clique no mapa para ajustar o local da ocorrência.
+            </p>
+
+            <!-- Foto -->
+            <div>
+                <label for="FOTO" class="block text-sm font-medium text-gray-700 mb-1">
+                    FOTO
+                </label>
+
+                <input
+                    type="file"
+                    id="FOTO"
+                    name="foto"
+                    required
+                    accept=".jfif,.jpg,.jpeg,.png,.webp,image/*"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                >
+
+                <p id="status-foto" class="text-xs text-gray-500 mt-1">
+                    Formatos aceitos: JPG, JPEG, PNG, WEBP ou JFIF.
+                </p>
+
+                <!-- Pré-visualização -->
+                <div class="mt-3">
+                    <img
+                        id="preview-foto"
+                        src=""
+                        alt="Pré-visualização da foto selecionada"
+                        class="hidden w-64 h-48 object-cover rounded-lg border border-gray-300 shadow-sm"
+                    >
                 </div>
-            @endif
+            </div>
 
-            <form id="form-ocorrencia" action="{{ route('ocorrencias.store') }}" method="POST" class="space-y-6" enctype="multipart/form-data">
-                @csrf
+            <!-- Enviar -->
+            <div class="pt-2 flex justify-end">
+                <button
+                    type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-md transition duration-200 shadow-sm"
+                >
+                    Enviar
+                </button>
+            </div>
 
-                <div id="erro-localizacao"
-                     class="hidden bg-red-50 border border-red-300 text-red-800 font-semibold px-4 py-3 rounded-lg text-sm">
-                    Por favor, selecione ou confirme a localização da ocorrência no mapa antes de enviar.
-                </div>
+        </form>
+    </div>
+    <!-- Fim do card -->
 
-                <!-- Tipo e Prioridade -->
-                
-                    <div>
-                        <label for="title" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                            Tipo de ocorrência
-                        </label>
-                        <select id="title"
-                                name="Tipo_ocorrencia"
-                                required
-                                class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm">
-                            <option value="">Selecione uma opção</option>
-                            <option value="Buraco na via" {{ old('Tipo_ocorrencia') == 'Buraco na via' ? 'selected' : '' }}>Buraco na via</option>
-                            <option value="Queda de árvore" {{ old('Tipo_ocorrencia') == 'Queda de árvore' ? 'selected' : '' }}>Queda de árvore</option>
-                            <option value="Luz do poste queimada" {{ old('Tipo_ocorrencia') == 'Luz do poste queimada' ? 'selected' : '' }}>Luz do poste queimada</option>
-                            <option value="Acumulo de Lixo" {{ old('Tipo_ocorrencia') == 'Acumulo de Lixo' ? 'selected' : '' }}>Acúmulo de lixo</option>
-                        </select>
-                    </div>
 
-                    
-                
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
-                <!-- Descrição -->
-                <div>
-                    <label for="descricao_problema" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                        Descrição
-                    </label>
-                    <textarea
-                        id="descricao_problema"
-                        name="descricao_problema"
-                        required
-                        maxlength="139"
-                        rows="3"
-                        placeholder="Descreva o problema encontrado (até 140 caracteres)..."
-                        class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium placeholder:text-slate-400 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition resize-y text-sm"
-                    >{{ old('descricao_problema') }}</textarea>
-                </div>
+    // =====================================================
+    // CAMPOS DO FORMULÁRIO
+    // =====================================================
 
-                <!-- Endereço (CEP, Rua, Número, Bairro, Cidade) -->
-                <div class="border-t border-slate-200 pt-5 space-y-4">
-                    <h2 class="text-base font-bold text-[#071D41]">Endereço da Ocorrência</h2>
+    const formulario = document.getElementById('form-ocorrencia');
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="CEP" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                                CEP
-                            </label>
-                            <input type="text"
-                                   id="CEP"
-                                   name="CEP"
-                                   value="{{ old('CEP') }}"
-                                   required
-                                   inputmode="numeric"
-                                   maxlength="9"
-                                   placeholder="00000-000"
-                                   class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium placeholder:text-slate-400 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm">
-                        </div>
+    const inputFoto = document.getElementById('FOTO');
+    const previewFoto = document.getElementById('preview-foto');
+    const statusFoto = document.getElementById('status-foto');
 
-                        <div>
-                            <label for="Numero" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                                Número
-                            </label>
-                            <input type="text"
-                                   id="Numero"
-                                   name="Numero"
-                                   value="{{ old('Numero') }}"
-                                   required
-                                   maxlength="5"
-                                   placeholder="Ex.: 120"
-                                   class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium placeholder:text-slate-400 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm">
-                        </div>
-                    </div>
+    const campoCep = document.getElementById('CEP');
+    const campoNumero = document.getElementById('Numero');
+    const campoLogradouro = document.getElementById('logradouro');
+    const campoBairro = document.getElementById('bairro');
+    const campoLocalidade = document.getElementById('localidade');
 
-                    <div>
-                        <label for="logradouro" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                            Rua
-                        </label>
-                        <input type="text"
-                               id="logradouro"
-                               name="Rua"
-                               value="{{ old('Rua') }}"
-                               required
-                               readonly
-                               placeholder=""
-                               class="w-full px-3.5 py-2.5 bg-slate-100 text-slate-900 font-medium placeholder:text-slate-500 border border-slate-300 rounded-md outline-none text-sm">
-                    </div>
+    const descricao = document.getElementById('descricao_problema');
+    const contadorDescricao = document.getElementById('contador-descricao');
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="bairro" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                                Bairro
-                            </label>
-                            <input type="text"
-                                   id="bairro"
-                                   name="bairro"
-                                   value="{{ old('bairro') }}"
-                                   required
-                                   readonly
-                                   placeholder=""
-                                   class="w-full px-3.5 py-2.5 bg-slate-100 text-slate-900 font-medium placeholder:text-slate-500 border border-slate-300 rounded-md outline-none text-sm">
-                        </div>
+    const campoLatitude = document.getElementById('latitude');
+    const campoLongitude = document.getElementById('longitude');
 
-                        <div>
-                            <label for="localidade" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                                Cidade
-                            </label>
-                            <input type="text"
-                                   id="localidade"
-                                   name="Cidade"
-                                   value="{{ old('Cidade') }}"
-                                   required
-                                   readonly
-                                   placeholder="
-                                   "
-                                   class="w-full px-3.5 py-2.5 bg-slate-100 text-slate-900 font-medium placeholder:text-slate-500 border border-slate-300 rounded-md outline-none text-sm">
-                        </div>
-                    </div>
-                </div>
+    const botao = document.getElementById('btn-localizar');
+    const status = document.getElementById('status-localizacao');
+    const erroLocalizacao = document.getElementById('erro-localizacao');
 
-                <!-- Localização GPS e Mapa -->
-                <div class="border-t border-slate-200 pt-5">
-                    <label class="block text-sm font-bold text-[#071D41] mb-2">
-                        Localização no mapa
-                    </label>
+    // =====================================================
+    // FORMATAÇÃO DO CEP
+    // =====================================================
 
-                    <button type="button"
-                            id="btn-localizar"
-                            class="px-4 py-2.5 bg-[#1351B4] hover:bg-[#0C326F] text-white font-semibold rounded-md transition text-sm shadow-xs cursor-pointer">
-                        Obter minha localização pelo GPS
-                    </button>
+    function formatarCep(valor) {
 
-                    <p id="status-localizacao" class="mt-2 text-sm font-medium text-slate-700">
-                        Informe o CEP, clique no botão de GPS ou toque no mapa para definir a localização e preencher o CEP.
-                    </p>
+        const digitos = String(valor || '')
+            .replace(/\D/g, '')
+            .slice(0, 8);
 
-                    <input type="hidden" name="latitude" id="latitude" value="{{ old('latitude') }}">
-                    <input type="hidden" name="longitude" id="longitude" value="{{ old('longitude') }}">
-
-                    <div id="mapa-cadastro-ocorrencia"
-                         class="w-full rounded-lg border border-slate-300 mt-3 z-10"
-                         style="height: 350px;">
-                    </div>
-
-                    <p class="mt-2 text-xs sm:text-sm text-slate-600 font-medium">
-                        Ao consultar o CEP, o mapa se ajusta ao endereço; ao clicar/arrastar no mapa ou usar o GPS, o CEP e o endereço são preenchidos automaticamente.
-                    </p>
-                </div>
-
-                <!-- Foto e Data -->
-                <div class="border-t border-slate-200 pt-5 space-y-5">
-                    <div>
-                        <label for="FOTO" class="block text-sm font-bold text-[#071D41] mb-1.5">
-                            Foto da ocorrência
-                        </label>
-
-                        <input
-                            type="file"
-                            id="FOTO"
-                            name="foto"
-                            required
-                            accept=".jfif,.jpg,.jpeg,.png,.webp,image/*"
-                            class="w-full px-3.5 py-2 bg-white text-slate-900 font-medium border border-slate-300 rounded-md file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-[#1351B4] hover:file:bg-blue-100 focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm"
-                        >
-
-                        <p id="status-foto" class="mt-1.5 text-xs font-medium text-slate-600">
-                            Formatos aceitos: JPG, JPEG, PNG, WEBP ou JFIF.
-                        </p>
-
-                        <div class="mt-3">
-                            <img
-                                id="preview-foto"
-                                src=""
-                                alt="Pré-visualização da foto selecionada"
-                                class="hidden w-64 h-48 object-cover rounded-lg border border-slate-300 shadow-sm"
-                            >
-                        </div>
-                    </div>
-
-                    
-                </div>
-
-                <!-- Envio -->
-                <div class="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row justify-end gap-3">
-                    <a href="{{ route('cidadaos.index') }}"
-                       class="inline-flex justify-center items-center px-5 py-2.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm transition">
-                        Cancelar
-                    </a>
-
-                    <button type="submit"
-                            class="inline-flex justify-center items-center bg-[#168821] hover:bg-[#126E1A] text-white font-bold py-2.5 px-6 rounded-md transition duration-200 shadow-sm text-sm cursor-pointer">
-                        Enviar ocorrência
-                    </button>
-                </div>
-            </form>
-        </div>
-    </main>
-
-    <!-- Rodapé Institucional -->
-    <footer class="bg-[#071D41] text-white text-xs py-4 px-4 text-center">
-        <p class="font-semibold">SAZU — Sistema de Auxílio à Zeladoria Urbana</p>
-        <p class="text-slate-300 mt-0.5">Projeto Integrador de Engenharia da Computação — UNISO</p>
-    </footer>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-        // Converte/otimiza imagens (como .jfif ou fotos grandes) para JPEG compatível antes de enviar ao Laravel
-        async function prepararImagemParaUpload(arquivo) {
-            if (!arquivo) return null;
-
-            const nomeLower = (arquivo.name || '').toLowerCase();
-            const ehJpegCompativel =
-                (arquivo.type === 'image/jpeg' || arquivo.type === 'image/png' || arquivo.type === 'image/webp') &&
-                !nomeLower.endsWith('.jfif') &&
-                arquivo.size <= 1.8 * 1024 * 1024;
-
-            if (ehJpegCompativel) {
-                return arquivo;
-            }
-
-            return new Promise(function (resolve) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    const img = new Image();
-                    img.onload = function () {
-                        const maxLado = 1600;
-                        let largura = img.width;
-                        let altura = img.height;
-
-                        if (largura > maxLado || altura > maxLado) {
-                            if (largura > altura) {
-                                altura = Math.round((altura * maxLado) / largura);
-                                largura = maxLado;
-                            } else {
-                                largura = Math.round((largura * maxLado) / altura);
-                                altura = maxLado;
-                            }
-                        }
-
-                        const canvas = document.createElement('canvas');
-                        canvas.width = largura;
-                        canvas.height = altura;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, largura, altura);
-
-                        canvas.toBlob(function (blob) {
-                            if (!blob) {
-                                resolve(arquivo);
-                                return;
-                            }
-                            const baseNome = (arquivo.name || 'ocorrencia').replace(/\.[^/.]+$/, '');
-                            const arquivoConvertido = new File([blob], `${baseNome}.jpg`, {
-                                type: 'image/jpeg',
-                                lastModified: Date.now()
-                            });
-                            resolve(arquivoConvertido);
-                        }, 'image/jpeg', 0.85);
-                    };
-                    img.onerror = function () {
-                        resolve(arquivo);
-                    };
-                    img.src = e.target.result;
-                };
-                reader.onerror = function () {
-                    resolve(arquivo);
-                };
-                reader.readAsDataURL(arquivo);
-            });
+        if (digitos.length <= 5) {
+            return digitos;
         }
 
-        document.getElementById('FOTO').addEventListener('change', async function (event) {
-            const inputFoto = event.target;
-            const arquivoOriginal = inputFoto.files[0];
-            const preview = document.getElementById('preview-foto');
-            const statusFoto = document.getElementById('status-foto');
+        return digitos.slice(0, 5) + '-' + digitos.slice(5);
+    }
 
-            if (!arquivoOriginal) {
-                preview.src = '';
-                preview.classList.add('hidden');
-                if (statusFoto) statusFoto.textContent = 'Formatos aceitos: JPG, JPEG, PNG, WEBP ou JFIF.';
-                return;
+    let ultimoCepConsultado = '';
+    let dadosUltimoCep = null;
+    let consultaCepEmAndamento = false;
+
+    campoCep.addEventListener('input', function () {
+
+        const digitos = this.value.replace(/\D/g, '').slice(0, 8);
+
+        this.value = formatarCep(digitos);
+
+        // Limpa mensagens de validação anteriores
+        this.setCustomValidity('');
+
+        // Se o CEP mudou, descarta a consulta anterior
+        if (digitos !== ultimoCepConsultado) {
+            ultimoCepConsultado = '';
+            dadosUltimoCep = null;
+        }
+    });
+
+    // =====================================================
+    // CONSULTA E VALIDAÇÃO DO CEP
+    // =====================================================
+
+    async function consultarCep() {
+
+        const cep = campoCep.value.replace(/\D/g, '');
+
+        if (cep.length === 0) {
+            campoCep.setCustomValidity('');
+            return false;
+        }
+
+        if (cep.length !== 8) {
+            campoCep.setCustomValidity('CEP INVÁLIDO. COMPLETE OS 8 NÚMEROS.');
+            campoCep.reportValidity();
+            return false;
+        }
+
+        if (cep === ultimoCepConsultado && dadosUltimoCep) {
+            return true;
+        }
+
+        if (consultaCepEmAndamento) {
+            return false;
+        }
+
+        consultaCepEmAndamento = true;
+
+        campoCep.setCustomValidity('Aguarde a validação do CEP.');
+
+        try {
+
+            const resposta = await fetch(
+                `https://viacep.com.br/ws/${cep}/json/`
+            );
+
+            if (!resposta.ok) {
+                throw new Error('Falha na consulta');
             }
 
-            if (statusFoto) {
-                statusFoto.textContent = 'Processando imagem para envio...';
-            }
+            const dados = await resposta.json();
 
-            const arquivoPronto = await prepararImagemParaUpload(arquivoOriginal);
+            if (dados.erro) {
 
-            if (arquivoPronto !== arquivoOriginal && typeof DataTransfer !== 'undefined') {
-                const dt = new DataTransfer();
-                dt.items.add(arquivoPronto);
-                inputFoto.files = dt.files;
-            }
+                campoCep.setCustomValidity('CEP INVÁLIDO. VERIFIQUE OS NÚMEROS.');
 
-            if (preview.dataset.objectUrl) {
-                URL.revokeObjectURL(preview.dataset.objectUrl);
-            }
+                campoLogradouro.value = '';
+                campoBairro.value = '';
+                campoLocalidade.value = '';
 
-            const novaUrl = URL.createObjectURL(arquivoPronto);
-            preview.dataset.objectUrl = novaUrl;
-            preview.src = novaUrl;
-            preview.classList.remove('hidden');
+                ultimoCepConsultado = '';
+                dadosUltimoCep = null;
 
-            if (statusFoto) {
-                const tamanhoKB = Math.round(arquivoPronto.size / 1024);
-                statusFoto.textContent = `Imagem pronta (${arquivoPronto.name} — ${tamanhoKB} KB).`;
-            }
-        });
-    </script>
+                campoCep.reportValidity();
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const botao = document.getElementById('btn-localizar');
-            const status = document.getElementById('status-localizacao');
-            const campoLatitude = document.getElementById('latitude');
-            const campoLongitude = document.getElementById('longitude');
-            const campoCep = document.getElementById('CEP');
-            const campoNumero = document.getElementById('Numero');
-            const campoLogradouro = document.getElementById('logradouro');
-            const campoBairro = document.getElementById('bairro');
-            const campoLocalidade = document.getElementById('localidade');
-            const elementoMapa = document.getElementById('mapa-cadastro-ocorrencia');
-            const formulario = document.getElementById('form-ocorrencia');
-            const erroLocalizacao = document.getElementById('erro-localizacao');
-
-            if (!elementoMapa || typeof L === 'undefined') {
-                if (status) {
-                    status.textContent = 'Não foi possível carregar o mapa. Verifique sua conexão.';
-                }
-                return;
-            }
-
-            const mapa = L.map(elementoMapa).setView([-23.5015, -47.4526], 13);
-
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors',
-                maxZoom: 19
-            }).addTo(mapa);
-
-            let marcador = null;
-            let ultimoCepConsultado = '';
-            let dadosUltimoCep = null;
-            let bloqueioBuscaCepPorMapa = false;
-            let debounceReversa = null;
-
-            function formatarCep(valor) {
-                const digitos = String(valor || '').replace(/\D/g, '').slice(0, 8);
-                if (digitos.length <= 5) return digitos;
-                return `${digitos.slice(0, 5)}-${digitos.slice(5)}`;
-            }
-
-            async function preencherEnderecoPorCoordenadas(lat, lng) {
-                clearTimeout(debounceReversa);
-
-                debounceReversa = setTimeout(async function () {
-                    try {
-                        const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&addressdetails=1`;
-                        const resp = await fetch(url, {
-                            headers: {
-                                'Accept-Language': 'pt-BR'
-                            }
-                        });
-                        const dados = await resp.json();
-                        const addr = (dados && dados.address) || {};
-
-                        const ruaDetectada = addr.road || addr.pedestrian || addr.residential || addr.footway || '';
-                        const bairroDetectado = addr.suburb || addr.neighbourhood || addr.city_district || '';
-                        const cidadeDetectada = addr.city || addr.town || addr.village || addr.municipality || '';
-                        const numeroDetectado = addr.house_number || '';
-                        let cepDetectado = String(addr.postcode || '').replace(/\D/g, '').slice(0, 8);
-
-                        // Se o Nominatim não retornar CEP direto, tenta buscar pelo logradouro e cidade no ViaCEP
-                        if (!cepDetectado && ruaDetectada && cidadeDetectada) {
-                            const ufDetectada = (addr.state_code || 'SP').toUpperCase().slice(0, 2);
-                            const viaCepBusca = await fetch(
-                                `https://viacep.com.br/ws/${encodeURIComponent(ufDetectada)}/${encodeURIComponent(cidadeDetectada)}/${encodeURIComponent(ruaDetectada)}/json/`
-                            );
-                            const listaCep = await viaCepBusca.json();
-                            if (Array.isArray(listaCep) && listaCep.length > 0 && listaCep[0].cep) {
-                                cepDetectado = String(listaCep[0].cep).replace(/\D/g, '').slice(0, 8);
-                            }
-                        }
-
-                        bloqueioBuscaCepPorMapa = true;
-
-                        if (cepDetectado.length === 8) {
-                            const cepFormatado = formatarCep(cepDetectado);
-                            campoCep.value = cepFormatado;
-                            ultimoCepConsultado = cepDetectado;
-
-                            try {
-                                const viaCepDetalhe = await fetch(`https://viacep.com.br/ws/${cepDetectado}/json/`);
-                                const dadosViaCep = await viaCepDetalhe.json();
-                                if (!dadosViaCep.erro) {
-                                    dadosUltimoCep = dadosViaCep;
-                                    campoLogradouro.value = dadosViaCep.logradouro || ruaDetectada || campoLogradouro.value;
-                                    campoBairro.value = dadosViaCep.bairro || bairroDetectado || campoBairro.value;
-                                    campoLocalidade.value = dadosViaCep.localidade || cidadeDetectada || campoLocalidade.value;
-                                } else {
-                                    if (ruaDetectada) campoLogradouro.value = ruaDetectada;
-                                    if (bairroDetectado) campoBairro.value = bairroDetectado;
-                                    if (cidadeDetectada) campoLocalidade.value = cidadeDetectada;
-                                }
-                            } catch (e) {
-                                if (ruaDetectada) campoLogradouro.value = ruaDetectada;
-                                if (bairroDetectado) campoBairro.value = bairroDetectado;
-                                if (cidadeDetectada) campoLocalidade.value = cidadeDetectada;
-                            }
-                        } else {
-                            if (ruaDetectada) campoLogradouro.value = ruaDetectada;
-                            if (bairroDetectado) campoBairro.value = bairroDetectado;
-                            if (cidadeDetectada) campoLocalidade.value = cidadeDetectada;
-                        }
-
-                        if (campoNumero && !campoNumero.value.trim() && numeroDetectado) {
-                            campoNumero.value = String(numeroDetectado).slice(0, 5);
-                        }
-
-                        if (cepDetectado.length === 8) {
-                            status.textContent = `Localização definida e CEP ${formatarCep(cepDetectado)}.`;
-                        } else if (ruaDetectada) {
-                            status.textContent = `Localização definida (${ruaDetectada}). Confira o CEP se necessário.`;
-                        }
-                    } catch (e) {
-                        // Mantém a localização selecionada mesmo se a geocodificação reversa falhar
-                    } finally {
-                        setTimeout(function () {
-                            bloqueioBuscaCepPorMapa = false;
-                        }, 300);
-                    }
-                }, 250);
-            }
-
-            function definirLocalizacao(lat, lng, zoom = null, mensagemCustomizada = null, buscarCepReverso = true) {
-                const latNum = Number(lat);
-                const lngNum = Number(lng);
-
-                if (!Number.isFinite(latNum) || !Number.isFinite(lngNum)) {
-                    return;
-                }
-
-                campoLatitude.value = latNum.toFixed(7);
-                campoLongitude.value = lngNum.toFixed(7);
-
-                if (marcador) {
-                    marcador.setLatLng([latNum, lngNum]);
-                } else {
-                    marcador = L.marker([latNum, lngNum], {
-                        draggable: true
-                    }).addTo(mapa);
-
-                    marcador.on('dragend', function () {
-                        const ponto = marcador.getLatLng();
-                        campoLatitude.value = ponto.lat.toFixed(7);
-                        campoLongitude.value = ponto.lng.toFixed(7);
-                        status.textContent = 'Local ajustado. Buscando CEP automaticamente...';
-                        preencherEnderecoPorCoordenadas(ponto.lat, ponto.lng);
-                    });
-                }
-
-                if (erroLocalizacao) {
-                    erroLocalizacao.classList.add('hidden');
-                }
-
-                status.textContent = mensagemCustomizada || 'Local selecionado. Buscando CEP...';
-
-                if (typeof zoom === 'number') {
-                    mapa.setView([latNum, lngNum], zoom);
-                } else {
-                    mapa.panTo([latNum, lngNum]);
-                }
-
-                if (buscarCepReverso) {
-                    preencherEnderecoPorCoordenadas(latNum, lngNum);
-                }
-            }
-
-            async function buscarCoordenadasPorEndereco(dadosCep, cepLimpo) {
-                const rua = (dadosCep.logradouro || campoLogradouro.value || '').trim();
-                const bairro = (dadosCep.bairro || campoBairro.value || '').trim();
-                const cidade = (dadosCep.localidade || campoLocalidade.value || '').trim();
-                const uf = (dadosCep.uf || 'SP').trim();
-                const numero = (campoNumero ? campoNumero.value : '').trim();
-
-                const tentativas = [];
-
-                if (rua && numero && cidade) {
-                    tentativas.push(`${rua}, ${numero}, ${cidade}, ${uf}, Brasil`);
-                }
-                if (rua && cidade) {
-                    tentativas.push(`${rua}, ${cidade}, ${uf}, Brasil`);
-                }
-                if (bairro && cidade) {
-                    tentativas.push(`${bairro}, ${cidade}, ${uf}, Brasil`);
-                }
-                if (cepLimpo) {
-                    tentativas.push(`${formatarCep(cepLimpo)}, ${cidade || 'Brasil'}`);
-                }
-
-                for (const consulta of tentativas) {
-                    try {
-                        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(consulta)}`;
-                        const resp = await fetch(url, {
-                            headers: {
-                                'Accept-Language': 'pt-BR'
-                            }
-                        });
-                        const resultados = await resp.json();
-
-                        if (Array.isArray(resultados) && resultados.length > 0) {
-                            const lat = parseFloat(resultados[0].lat);
-                            const lon = parseFloat(resultados[0].lon);
-
-                            if (Number.isFinite(lat) && Number.isFinite(lon)) {
-                                const zoomNivel = (rua && numero) ? 17 : (rua ? 16 : 14);
-                                definirLocalizacao(
-                                    lat,
-                                    lon,
-                                    zoomNivel,
-                                    'Localização posicionada automaticamente pelo CEP. Ajuste no mapa se necessário.',
-                                    false
-                                );
-                                return true;
-                            }
-                        }
-                    } catch (e) {
-                        // Tenta a próxima consulta
-                    }
-                }
-
-                status.textContent = 'Endereço preenchido pelo CEP. Clique no mapa ou use o GPS para marcar o ponto exato.';
                 return false;
             }
 
-            async function processarCep(forcarBusca = false) {
-                if (!campoCep || bloqueioBuscaCepPorMapa) return;
+            // CEP válido
+            campoCep.setCustomValidity('');
 
-                const cep = campoCep.value.replace(/\D/g, '');
+            ultimoCepConsultado = cep;
+            dadosUltimoCep = dados;
 
-                if (cep.length !== 8) {
-                    return;
-                }
+            campoLogradouro.value = dados.logradouro || '';
+            campoBairro.value = dados.bairro || '';
+            campoLocalidade.value = dados.localidade || '';
 
-                if (!forcarBusca && cep === ultimoCepConsultado && dadosUltimoCep) {
-                    await buscarCoordenadasPorEndereco(dadosUltimoCep, cep);
-                    return;
-                }
+            return true;
 
-                status.textContent = 'Buscando endereço pelo CEP e posicionando no mapa...';
+        } catch (erro) {
 
-                try {
-                    const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
-                    const dados = await resposta.json();
+            campoCep.setCustomValidity('NÃO FOI POSSÍVEL CONSULTAR O CEP. VERIFIQUE SUA CONEXÃO.');
+            campoCep.reportValidity();
 
-                    if (dados.erro) {
-                        alert('CEP não encontrado.');
-                        status.textContent = 'CEP não encontrado. Tente novamente ou marque o local no mapa.';
-                        return;
-                    }
+            return false;
 
-                    ultimoCepConsultado = cep;
-                    dadosUltimoCep = dados;
+        } finally {
+            consultaCepEmAndamento = false;
+        }
+    }
 
-                    campoLogradouro.value = dados.logradouro || '';
-                    campoBairro.value = dados.bairro || '';
-                    campoLocalidade.value = dados.localidade || '';
+    campoCep.addEventListener('blur', consultarCep);
 
-                    await buscarCoordenadasPorEndereco(dados, cep);
-                } catch (erro) {
-                    alert('Erro ao consultar o CEP. Verifique sua conexão.');
-                    status.textContent = 'Não foi possível consultar o CEP. Marque o local no mapa ou use o GPS.';
-                }
-            }
+    // =====================================================
+    // FORMATAÇÃO DO CAMPO NÚMERO
+    // =====================================================
 
-            if (campoCep) {
-                campoCep.addEventListener('blur', function () {
-                    processarCep(false);
-                });
+    campoNumero.addEventListener('input', function () {
 
-                campoCep.addEventListener('input', function () {
-                    if (bloqueioBuscaCepPorMapa) return;
-                    const digitos = this.value.replace(/\D/g, '');
-                    if (digitos.length === 8 && digitos !== ultimoCepConsultado) {
-                        processarCep(false);
-                    }
-                });
-            }
+        this.value = this.value
+            .replace(/\D/g, '')
+            .slice(0, 5);
 
-            if (campoNumero) {
-                campoNumero.addEventListener('blur', function () {
-                    const cep = campoCep ? campoCep.value.replace(/\D/g, '') : '';
-                    if (cep.length === 8 && (campoLogradouro.value || campoLocalidade.value)) {
-                        buscarCoordenadasPorEndereco(dadosUltimoCep || {}, cep);
-                    }
-                });
-            }
+        this.setCustomValidity('');
+    });
 
-            mapa.on('click', function (evento) {
-                definirLocalizacao(evento.latlng.lat, evento.latlng.lng, null, 'Local selecionado no mapa. Buscando CEP...', true);
-            });
-            // Impedir o envio se nenhuma localização tiver sido selecionada
-const formulario = document.querySelector('form');
-const erroLocalizacao = document.getElementById('erro-localizacao');
+    campoNumero.addEventListener('blur', function () {
 
-formulario.addEventListener('submit', function (evento) {
+        if (this.value.trim() === '') {
+            this.setCustomValidity('PREENCHA O NÚMERO.');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
 
-    const latitude = campoLatitude.value.trim();
-    const longitude = campoLongitude.value.trim();
+    // =====================================================
+    // CONTADOR DA DESCRIÇÃO
+    // =====================================================
 
-    if (latitude === '' || longitude === '') {
-        evento.preventDefault();
+    function atualizarContadorDescricao() {
 
-        erroLocalizacao.classList.remove('hidden');
+        const quantidade = descricao.value.length;
 
-        erroLocalizacao.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center'
-        });
+        contadorDescricao.textContent = `${quantidade}/139 caracteres`;
+    }
 
-        status.textContent =
-            'Selecione a localização da ocorrência no mapa antes de continuar.';
+    descricao.addEventListener('input', atualizarContadorDescricao);
+
+    atualizarContadorDescricao();
+
+    // =====================================================
+    // PRÉ-VISUALIZAÇÃO DA FOTO
+    // =====================================================
+
+    inputFoto.addEventListener('change', function (event) {
+
+        const arquivo = event.target.files[0];
+
+        if (!arquivo) {
+            previewFoto.src = '';
+            previewFoto.classList.add('hidden');
+            statusFoto.textContent = 'Formatos aceitos: JPG, JPEG, PNG, WEBP ou JFIF.';
+            return;
+        }
+
+        if (!arquivo.type.startsWith('image/')) {
+
+            inputFoto.setCustomValidity('SELECIONE UM ARQUIVO DE IMAGEM VÁLIDO.');
+            inputFoto.reportValidity();
+
+            inputFoto.value = '';
+
+            previewFoto.src = '';
+            previewFoto.classList.add('hidden');
+
+            return;
+        }
+
+        inputFoto.setCustomValidity('');
+
+        previewFoto.src = URL.createObjectURL(arquivo);
+        previewFoto.classList.remove('hidden');
+
+        statusFoto.textContent = `Arquivo selecionado: ${arquivo.name}`;
+    });
+
+    // =====================================================
+    // INICIALIZAÇÃO DO MAPA
+    // =====================================================
+
+    const elementoMapa = document.getElementById('mapa-cadastro-ocorrencia');
+
+    if (typeof L === 'undefined' || !elementoMapa) {
+
+        status.textContent = 'Não foi possível carregar o mapa. Verifique sua conexão.';
 
         return;
     }
 
-    erroLocalizacao.classList.add('hidden');
-});
+    const mapa = L.map(elementoMapa).setView([-23.5015, -47.4526], 13);
 
-// Ocultar o aviso quando o usuário selecionar um ponto no mapa
-mapa.on('click', function () {
-    erroLocalizacao.classList.add('hidden');
-});
-            
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+    }).addTo(mapa);
 
-            if (botao) {
-                botao.addEventListener('click', function () {
-                    if (!navigator.geolocation) {
-                        status.textContent = 'Seu navegador não oferece suporte à localização.';
-                        return;
+    let marcador = null;
+
+    // =====================================================
+    // DEFINIR LOCALIZAÇÃO
+    // =====================================================
+
+    function definirLocalizacao(lat, lng) {
+
+        campoLatitude.value = Number(lat).toFixed(7);
+        campoLongitude.value = Number(lng).toFixed(7);
+
+        if (marcador) {
+
+            marcador.setLatLng([lat, lng]);
+
+        } else {
+
+            marcador = L.marker([lat, lng], {
+                draggable: true
+            }).addTo(mapa);
+
+            marcador.on('dragend', function () {
+
+                const ponto = marcador.getLatLng();
+
+                campoLatitude.value = ponto.lat.toFixed(7);
+                campoLongitude.value = ponto.lng.toFixed(7);
+
+                status.textContent = 'Local ajustado. Confira o ponto antes de cadastrar.';
+
+                erroLocalizacao.classList.add('hidden');
+            });
+        }
+
+        status.textContent = 'Local selecionado. Você pode arrastar o marcador ou clicar no mapa para ajustar.';
+
+        erroLocalizacao.classList.add('hidden');
+
+        mapa.panTo([lat, lng]);
+    }
+
+    // =====================================================
+    // CLIQUE NO MAPA
+    // =====================================================
+
+    mapa.on('click', function (evento) {
+
+        definirLocalizacao(
+            evento.latlng.lat,
+            evento.latlng.lng
+        );
+    });
+
+    // =====================================================
+    // LOCALIZAÇÃO PELO GPS
+    // =====================================================
+
+    if (botao) {
+
+        botao.addEventListener('click', function () {
+
+            if (!navigator.geolocation) {
+
+                status.textContent = 'Seu navegador não oferece suporte à localização.';
+
+                return;
+            }
+
+            status.textContent = 'Buscando sua localização mais precisa...';
+
+            botao.disabled = true;
+
+            let melhorPrecisao = Infinity;
+            let leiturasRecebidas = 0;
+            let observadorGPS = null;
+            let finalizado = false;
+
+            function encerrarBusca(mensagem) {
+
+                if (finalizado) return;
+
+                finalizado = true;
+
+                if (observadorGPS !== null) {
+                    navigator.geolocation.clearWatch(observadorGPS);
+                }
+
+                status.textContent = mensagem;
+
+                botao.disabled = false;
+            }
+
+            observadorGPS = navigator.geolocation.watchPosition(
+
+                function (posicao) {
+
+                    const latitude = posicao.coords.latitude;
+                    const longitude = posicao.coords.longitude;
+                    const precisao = posicao.coords.accuracy;
+
+                    leiturasRecebidas++;
+
+                    if (precisao < melhorPrecisao) {
+
+                        melhorPrecisao = precisao;
+
+                        definirLocalizacao(latitude, longitude);
+
+                        mapa.setView([latitude, longitude], 17);
+
+                        status.textContent = 'Localização encontrada com sucesso.';
                     }
 
-                    status.textContent = 'Buscando sua localização mais precisa...';
-                    botao.disabled = true;
+                    if (precisao <= 20) {
 
-                    let melhorPrecisao = Infinity;
-                    let leiturasRecebidas = 0;
-                    let observadorGPS = null;
-                    let finalizado = false;
+                        encerrarBusca(
+                            `Localização obtida! Precisão estimada: ${Math.round(precisao)} metros.`
+                        );
 
-                    function encerrarBusca(mensagem) {
-                        if (finalizado) return;
-                        finalizado = true;
+                    } else if (leiturasRecebidas >= 8) {
 
-                        if (observadorGPS !== null) {
-                            navigator.geolocation.clearWatch(observadorGPS);
-                        }
-
-                        status.textContent = mensagem;
-                        botao.disabled = false;
+                        encerrarBusca(
+                            `Localização obtida com precisão estimada de ${Math.round(melhorPrecisao)} metros. Se necessário, ajuste o marcador manualmente.`
+                        );
                     }
+                },
 
-                    observadorGPS = navigator.geolocation.watchPosition(
-                        function (posicao) {
-                            const latitude = posicao.coords.latitude;
-                            const longitude = posicao.coords.longitude;
-                            const precisao = posicao.coords.accuracy;
+                function (erro) {
 
-                            leiturasRecebidas++;
+                    const mensagens = {
+                        1: 'Permissão negada. Autorize a localização no navegador.',
+                        2: 'Não foi possível determinar a localização.',
+                        3: 'Tempo esgotado. Tente novamente.'
+                    };
 
-                            if (precisao < melhorPrecisao) {
-                                melhorPrecisao = precisao;
-                                definirLocalizacao(latitude, longitude, 17, 'Localização encontrada. Buscando CEP...', true);
-                            }
-
-                            if (precisao <= 20) {
-                                encerrarBusca(
-                                    `Localização obtida! Precisão estimada: ${Math.round(precisao)} metros.`
-                                );
-                            } else if (leiturasRecebidas >= 8) {
-                                encerrarBusca(
-                                    `Localização obtida com precisão estimada de ${Math.round(melhorPrecisao)} metros. ` +
-                                    'Se necessário, ajuste o marcador manualmente.'
-                                );
-                            }
-                        },
-                        function (erro) {
-                            const mensagens = {
-                                1: 'Permissão negada. Autorize a localização no navegador.',
-                                2: 'Não foi possível determinar a localização.',
-                                3: 'Tempo esgotado. Tente novamente.'
-                            };
-
-                            encerrarBusca(mensagens[erro.code] || 'Erro ao obter a localização.');
-                        },
-                        {
-                            enableHighAccuracy: true,
-                            timeout: 30000,
-                            maximumAge: 0
-                        }
+                    encerrarBusca(
+                        mensagens[erro.code] || 'Erro ao obter a localização.'
                     );
+                },
 
-                    setTimeout(function () {
-                        if (finalizado) return;
-
-                        if (leiturasRecebidas > 0 && melhorPrecisao < Infinity) {
-                            encerrarBusca(
-                                `Busca finalizada. Precisão estimada: ${Math.round(melhorPrecisao)} metros.`
-                            );
-                        } else {
-                            encerrarBusca('Não foi possível obter a localização a tempo. Tente novamente.');
-                        }
-                    }, 30000);
-                });
-            }
-
-            if (formulario) {
-                formulario.addEventListener('submit', function (evento) {
-                    const latitude = campoLatitude.value.trim();
-                    const longitude = campoLongitude.value.trim();
-
-                    if (latitude === '' || longitude === '') {
-                        evento.preventDefault();
-
-                        if (erroLocalizacao) {
-                            erroLocalizacao.classList.remove('hidden');
-                            erroLocalizacao.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'center'
-                            });
-                        }
-
-                        status.textContent = 'Selecione ou aguarde a localização da ocorrência no mapa antes de continuar.';
-                    }
-                });
-            }
-
-            if (campoLatitude.value && campoLongitude.value) {
-                definirLocalizacao(campoLatitude.value, campoLongitude.value, 16, null, false);
-            }
+                {
+                    enableHighAccuracy: true,
+                    timeout: 30000,
+                    maximumAge: 0
+                }
+            );
 
             setTimeout(function () {
-                mapa.invalidateSize();
-            }, 200);
+
+                if (finalizado) return;
+
+                if (leiturasRecebidas > 0 && melhorPrecisao < Infinity) {
+
+                    encerrarBusca(
+                        `Busca finalizada. Precisão estimada: ${Math.round(melhorPrecisao)} metros.`
+                    );
+
+                } else {
+
+                    encerrarBusca(
+                        'Não foi possível obter a localização a tempo. Tente novamente.'
+                    );
+                }
+
+            }, 30000);
         });
-    </script>
+    }
+
+    // =====================================================
+    // VALIDAÇÃO ANTES DE ENVIAR
+    // =====================================================
+
+    formulario.addEventListener('submit', function (evento) {
+
+        // Verifica o CEP
+        const cep = campoCep.value.replace(/\D/g, '');
+
+        if (cep.length !== 8) {
+
+            evento.preventDefault();
+
+            campoCep.setCustomValidity('CEP INVÁLIDO. INFORME OS 8 NÚMEROS.');
+            campoCep.reportValidity();
+
+            campoCep.focus();
+
+            return;
+        }
+
+        // Verifica a localização
+        if (
+            campoLatitude.value.trim() === '' ||
+            campoLongitude.value.trim() === ''
+        ) {
+
+            evento.preventDefault();
+
+            erroLocalizacao.classList.remove('hidden');
+
+            erroLocalizacao.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+            status.textContent =
+                'Selecione a localização da ocorrência no mapa antes de continuar.';
+
+            return;
+        }
+
+        erroLocalizacao.classList.add('hidden');
+    });
+
+    // =====================================================
+    // RECUPERAR LOCALIZAÇÃO ANTIGA APÓS ERRO DO FORMULÁRIO
+    // =====================================================
+
+    if (campoLatitude.value && campoLongitude.value) {
+
+        definirLocalizacao(
+            parseFloat(campoLatitude.value),
+            parseFloat(campoLongitude.value)
+        );
+
+    }
+
+    // Corrigir renderização do mapa
+    setTimeout(function () {
+        mapa.invalidateSize();
+    }, 200);
+
+});
+</script>
+
 </body>
 </html>
