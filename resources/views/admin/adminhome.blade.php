@@ -128,7 +128,7 @@
 
     <!-- Conteúdo Principal -->
     <main class="flex-grow py-8 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto space-y-3">
+        <div class="max-w-7xl mx-auto space-y-8">
             <!-- Mensagens de Sessão -->
             @if (Session::has('success'))
                 <div class="bg-green-50 border border-green-300 text-green-900 font-semibold px-4 py-3 rounded-lg text-sm">
