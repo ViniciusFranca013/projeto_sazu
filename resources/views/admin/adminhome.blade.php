@@ -96,6 +96,85 @@
             font-size: 1.95rem;
           }
 
+           /* Grade de ocorrências */
+            .ocorrencias-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 20px;
+                width: 100%;
+            }
+
+            /* Card individual */
+            .ocorrencia-card {
+                display: flex;
+                flex-direction: column;
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+                min-width: 0;
+            }
+
+            /* Foto no topo */
+            .ocorrencia-card img {
+                width: 100%;
+                height: 155px;
+                object-fit: cover;
+                display: block;
+            }
+
+            /* Informações */
+            .ocorrencia-card-conteudo {
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+                padding: 14px;
+            }
+
+            .ocorrencia-card-conteudo p {
+                margin: 0 0 8px;
+                font-size: 13px;
+                color: #475569;
+            }
+
+            .ocorrencia-card-conteudo strong {
+                color: #071D41;
+            }
+
+            /* Botão no final */
+            .ocorrencia-card-botao {
+                display: block;
+                margin-top: auto;
+                padding: 10px;
+                background: #1351B4;
+                color: #ffffff;
+                text-align: center;
+                text-decoration: none;
+                font-size: 13px;
+                font-weight: 700;
+                border-radius: 7px;
+                transition: background 0.2s;
+            }
+
+            .ocorrencia-card-botao:hover {
+                background: #071D41;
+                color: #ffffff;
+            }
+
+            /* Responsividade */
+            @media (max-width: 900px) {
+                .ocorrencias-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            @media (max-width: 600px) {
+                .ocorrencias-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
     </style>
 </head>
 <body class="bg-[#F8FAFC] text-[#071D41] font-sans min-h-screen flex flex-col">
@@ -566,82 +645,5 @@
         inicializarMapaAdmin();
     }
 
-    /* Grade de ocorrências */
-.ocorrencias-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-}
-
-/* Card individual */
-.ocorrencia-card {
-    display: flex;
-    flex-direction: column;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    min-width: 0;
-}
-
-/* Foto no topo */
-.ocorrencia-card img {
-    width: 100%;
-    height: 155px;
-    object-fit: cover;
-    display: block;
-}
-
-/* Informações */
-.ocorrencia-card-conteudo {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    padding: 14px;
-}
-
-.ocorrencia-card-conteudo p {
-    margin: 0 0 8px;
-    font-size: 13px;
-    color: #475569;
-}
-
-.ocorrencia-card-conteudo strong {
-    color: #071D41;
-}
-
-/* Botão no final */
-.ocorrencia-card-botao {
-    display: block;
-    margin-top: auto;
-    padding: 10px;
-    background: #1351B4;
-    color: #ffffff;
-    text-align: center;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    border-radius: 7px;
-    transition: background 0.2s;
-}
-
-.ocorrencia-card-botao:hover {
-    background: #071D41;
-    color: #ffffff;
-}
-
-/* Responsividade */
-@media (max-width: 900px) {
-    .ocorrencias-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .ocorrencias-grid {
-        grid-template-columns: 1fr;
-    }
-}
+   
 </script>
