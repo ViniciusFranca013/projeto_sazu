@@ -104,7 +104,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <a href="{{ url('/') }}" class="text-2xl font-extrabold tracking-tight text-white block leading-none text-decoration-none">
-                        SAZU
+                        SAZU - PÁGINA DO ADMINISTRADOR
                     </a>
                     <span class="text-xs text-slate-300 block mt-1">
                         Sistema de Auxílio à Zeladoria Urbana — Área Administrativa
