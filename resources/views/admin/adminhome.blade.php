@@ -65,7 +65,7 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1rem;
             width: 100%;
-            margin: 0 auto;
+             margin: 0 auto 20px;
             padding: 0;
             box-sizing: border-box;
         }
