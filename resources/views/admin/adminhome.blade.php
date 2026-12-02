@@ -52,7 +52,7 @@
         }
 
         #mapa-ocorrencias {
-            height: 400px;
+            height: 500px;
             width: 100%;
             border-radius: 12px;
             border: 1px solid #CBD5E1;
