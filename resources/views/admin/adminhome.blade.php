@@ -65,7 +65,7 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1rem;
             width: 100%;
-             margin: 0 auto 20px;
+            margin: 0 auto 32px;
             padding: 0;
             box-sizing: border-box;
         }
@@ -100,7 +100,7 @@
             .ocorrencias-grid {
                 display: grid;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 20px;
+                gap: 30px;
                 width: 100%;
             }
 
@@ -119,7 +119,7 @@
             /* Foto no topo */
             .ocorrencia-card img {
                 width: 100%;
-                height: 155px;
+                height: 210px;
                 object-fit: cover;
                 display: block;
             }
@@ -174,6 +174,135 @@
                     grid-template-columns: 1fr;
                 }
             }
+
+            /* Cabeçalho e filtros das ocorrências */
+.ocorrencias-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.ocorrencias-titulo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ocorrencias-botoes {
+    display: flex;
+    gap: 8px;
+}
+
+.filtro-status {
+    padding: 9px 14px;
+    border: 1px solid #1351B4;
+    border-radius: 7px;
+    background: white;
+    color: #1351B4;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filtro-status.ativo {
+    background: #1351B4;
+    color: white;
+}
+
+.ocorrencias-filtros {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ocorrencias-filtros select,
+.ocorrencias-filtros input {
+    min-width: 125px;
+    padding: 9px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background: white;
+    color: #071D41;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .ocorrencias-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ocorrencias-filtros {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .ocorrencias-filtros select,
+    .ocorrencias-filtros input {
+        flex: 1;
+        min-width: 130px;
+    }
+}
+
+/* Paginação das ocorrências */
+.paginacao-ocorrencias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.paginacao-ocorrencias button {
+    min-width: 38px;
+    padding: 9px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background: white;
+    color: #071D41;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.paginacao-ocorrencias button.ativo {
+    background: #1351B4;
+    color: white;
+    border-color: #1351B4;
+}
+
+.paginacao-ocorrencias button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.paginacao-ocorrencias button {
+    min-width: 38px;
+    padding: 9px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background: white;
+    color: #071D41;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.paginacao-ocorrencias button.ativo {
+    background: #1351B4;
+    color: white;
+    border-color: #1351B4;
+}
+
+.paginacao-ocorrencias button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+}
 
     </style>
 </head>
@@ -262,17 +391,70 @@
             <!-- Tabela de Ocorrências -->
             
             <!-- Relação de Ocorrências -->
-            <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+            <section class="w-full" style="margin-top: 115px;">
 
-                <div class="mb-4">
-                    <h2 class="text-lg font-extrabold text-[#071D41] mb-0.5">
-                        Relação de Ocorrências
-                    </h2>
+                <div class="ocorrencias-cabecalho">
 
-                    <p class="text-sm text-slate-700 font-medium mb-0">
+                        <div class="ocorrencias-titulo">
+
+                            <h2 class="text-lg font-extrabold text-[#071D41] mb-0">
+                                Relação de Ocorrências
+                            </h2>
+
+                            <div class="ocorrencias-botoes">
+
+                                 <button type="button"
+                                        class="filtro-status ativo"
+                                        data-status="pendentes">
+                                    A RESOLVER
+                                </button>
+
+                                <button type="button"
+                                        class="filtro-status"
+                                        data-status="resolvidas">
+                                    RESOLVIDAS
+                                </button>
+
+                               
+
+                            </div>
+
+                        </div>
+
+                        <div class="ocorrencias-filtros">
+
+                            <select id="filtro-auditoria">
+                                <option value="">Auditoria: Todas</option>
+                                <option value="A definir">Primeira Triagem</option>
+                            </select>
+
+                            <select id="filtro-prioridade">
+                                <option value="">Prioridade: Todas</option>
+                                <option value="alta">Alta</option>
+                                <option value="media">Média</option>
+                                <option value="baixa">Baixa</option>
+                            </select>
+
+                            <select id="filtro-bairro">
+                                <option value="">Bairro: Todos</option>
+
+                                @foreach(collect($ocorrencias_admin)->pluck('bairro')->filter()->unique()->sort() as $bairro)
+                                    <option value="{{ $bairro }}">{{ $bairro }}</option>
+                                @endforeach
+
+                            </select>
+
+                            <input type="date" id="filtro-data-inicial" title="Data inicial">
+
+                            <input type="date" id="filtro-data-final" title="Data final">
+
+                        </div>
+
+                    </div>
+
+                    <p class="text-sm text-slate-700 font-medium mb-4">
                         Acompanhe as ocorrências registradas, suas fotos e informações.
                     </p>
-                </div>
 
                 @if (count($ocorrencias_admin) > 0)
 
@@ -280,7 +462,11 @@
 
                         @foreach ($ocorrencias_admin as $ocorrencia)
 
-                            <article class="ocorrencia-card">
+                            <article class="ocorrencia-card"
+                                data-situacao="{{ $ocorrencia->situação }}"
+                                data-prioridade="{{ $ocorrencia->prioridade_problema }}"
+                                data-bairro="{{ $ocorrencia->bairro }}"
+                                data-data="{{ $ocorrencia->data_ocorrencia ? \Carbon\Carbon::parse($ocorrencia->data_ocorrencia)->format('Y-m-d') : '' }}">
 
                                 <!-- Foto -->
                                 <img
@@ -293,7 +479,7 @@
                                 <div class="ocorrencia-card-conteudo">
 
                                     <p>
-                                        <strong>ID:</strong>
+                                        <strong>Número:</strong>
                                         {{ $ocorrencia->Id_reclamacao }}
                                     </p>
 
@@ -326,6 +512,16 @@
 
                         @endforeach
 
+                    </div>
+
+                    <div id="paginacao-ocorrencias"
+                        class="paginacao-ocorrencias">
+                    </div>
+
+                    <div id="nenhuma-ocorrencia-filtrada"
+                        class="text-center py-5 text-slate-600 font-semibold"
+                        style="display: none;">
+                        Nenhuma ocorrência encontrada com esses filtros.
                     </div>
 
                 @else
@@ -445,7 +641,7 @@
                 }
 
                 const card = `
-                    <a href="/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit-admin"
+                    <a href="/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit"
                        style="display:block; width:260px; max-width:100%; color:#0f172a; text-decoration:none; font-family:'Public Sans',Arial,sans-serif;">
                         ${fotoHTML}
                         <div style="padding:12px;">
@@ -602,7 +798,7 @@
                             </p>
 
                             <a
-                                href="/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit-admin"
+                                href="/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit"
                                 style="
                                     display:block;
                                     margin-top:14px;
@@ -646,4 +842,184 @@
     }
 
    
+</script>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const cards = Array.from(document.querySelectorAll('.ocorrencia-card'));
+    const botoesStatus = document.querySelectorAll('.filtro-status');
+
+    const auditoria = document.getElementById('filtro-auditoria');
+    const prioridade = document.getElementById('filtro-prioridade');
+    const bairro = document.getElementById('filtro-bairro');
+    const dataInicial = document.getElementById('filtro-data-inicial');
+    const dataFinal = document.getElementById('filtro-data-final');
+
+    const paginacao = document.getElementById('paginacao-ocorrencias');
+    const mensagemVazia = document.getElementById('nenhuma-ocorrencia-filtrada');
+
+    const cardsPorPagina = 12;
+
+    let paginaAtual = 1;
+    let statusSelecionado = 'pendentes';
+
+    function normalizar(valor) {
+        return String(valor || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim()
+            .toLowerCase();
+    }
+
+    function aplicarFiltros() {
+
+        const cardsFiltrados = cards.filter(function (card) {
+
+            const situacao = normalizar(card.dataset.situacao);
+            const prioridadeCard = normalizar(card.dataset.prioridade);
+            const bairroCard = normalizar(card.dataset.bairro);
+            const dataCard = card.dataset.data || '';
+
+            const resolvida = situacao.includes('resolvid');
+
+            const correspondeStatus =
+                statusSelecionado === 'resolvidas'
+                    ? resolvida
+                    : !resolvida;
+
+            const correspondeAuditoria =
+                !auditoria.value ||
+                prioridadeCard === normalizar(auditoria.value);
+
+            const correspondePrioridade =
+                !prioridade.value ||
+                prioridadeCard === normalizar(prioridade.value);
+
+            const correspondeBairro =
+                !bairro.value ||
+                bairroCard === normalizar(bairro.value);
+
+            const correspondeDataInicial =
+                !dataInicial.value ||
+                (dataCard && dataCard >= dataInicial.value);
+
+            const correspondeDataFinal =
+                !dataFinal.value ||
+                (dataCard && dataCard <= dataFinal.value);
+
+            return correspondeStatus &&
+                   correspondeAuditoria &&
+                   correspondePrioridade &&
+                   correspondeBairro &&
+                   correspondeDataInicial &&
+                   correspondeDataFinal;
+
+        });
+
+        const totalPaginas = Math.ceil(cardsFiltrados.length / cardsPorPagina);
+
+        if (paginaAtual > totalPaginas) {
+            paginaAtual = Math.max(1, totalPaginas);
+        }
+
+        const inicio = (paginaAtual - 1) * cardsPorPagina;
+        const fim = inicio + cardsPorPagina;
+
+        cards.forEach(function (card) {
+            card.style.display = 'none';
+        });
+
+        cardsFiltrados.slice(inicio, fim).forEach(function (card) {
+            card.style.display = '';
+        });
+
+        mensagemVazia.style.display =
+            cardsFiltrados.length === 0 ? 'block' : 'none';
+
+        renderizarPaginacao(totalPaginas);
+    }
+
+    function renderizarPaginacao(totalPaginas) {
+
+        paginacao.innerHTML = '';
+
+        if (totalPaginas <= 1) {
+            return;
+        }
+
+        const botaoAnterior = document.createElement('button');
+        botaoAnterior.textContent = '‹';
+        botaoAnterior.disabled = paginaAtual === 1;
+
+        botaoAnterior.addEventListener('click', function () {
+            paginaAtual--;
+            aplicarFiltros();
+        });
+
+        paginacao.appendChild(botaoAnterior);
+
+        for (let i = 1; i <= totalPaginas; i++) {
+
+            const botao = document.createElement('button');
+
+            botao.textContent = i;
+
+            if (i === paginaAtual) {
+                botao.classList.add('ativo');
+            }
+
+            botao.addEventListener('click', function () {
+                paginaAtual = i;
+                aplicarFiltros();
+            });
+
+            paginacao.appendChild(botao);
+        }
+
+        const botaoProximo = document.createElement('button');
+        botaoProximo.textContent = '›';
+        botaoProximo.disabled = paginaAtual === totalPaginas;
+
+        botaoProximo.addEventListener('click', function () {
+            paginaAtual++;
+            aplicarFiltros();
+        });
+
+        paginacao.appendChild(botaoProximo);
+    }
+
+    botoesStatus.forEach(function (botao) {
+
+        botao.addEventListener('click', function () {
+
+            statusSelecionado = this.dataset.status;
+            paginaAtual = 1;
+
+            botoesStatus.forEach(function (item) {
+                item.classList.remove('ativo');
+            });
+
+            this.classList.add('ativo');
+
+            aplicarFiltros();
+        });
+
+    });
+
+    [auditoria, prioridade, bairro, dataInicial, dataFinal]
+        .forEach(function (filtro) {
+
+            filtro.addEventListener('change', function () {
+                paginaAtual = 1;
+                aplicarFiltros();
+            });
+
+        });
+
+    aplicarFiltros();
+
+});
 </script>
