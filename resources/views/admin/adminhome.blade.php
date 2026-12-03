@@ -456,11 +456,7 @@
                                 <option value="">Auditoria: Todas</option>
                                 <option value="A definir">Primeira Triagem</option>
                             </select>
-
-                            <select id="filtro-auditoria">
-                                <option value="">Auditoria: Todas</option>
-                                <option value="A definir">Primeira Triagem</option>
-                            </select>
+                            
 
                             <select id="filtro-prioridade">
                                 <option value="">Prioridade: Todas</option>
