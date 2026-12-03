@@ -807,6 +807,10 @@
 
                         <div style="padding:12px;">
                             <p style="margin:5px 0;">
+                                <strong>Número:</strong>
+                                ${escaparHTML(ocorrencia.id_reclamacao)}
+                            </p>
+                            <p style="margin:5px 0;">
                                 <strong>Tipo:</strong>
                                 ${escaparHTML(ocorrencia.Tipo_ocorrencia)}
                             </p>
