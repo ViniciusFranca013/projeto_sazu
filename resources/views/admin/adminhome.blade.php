@@ -477,15 +477,12 @@
 
                             <input type="date" id="filtro-data-final" title="Data final">
 
+                            <select id="filtro-auditoria">
+                                <option value="">Auditoria: Todas</option>
+                                <option value="A definir">Primeira Triagem</option>
+                            </select>
+
                             
-                            <label for="filtroId">ID da ocorrência</label>
-                            <input
-                                type="number"
-                                id="filtroId"
-                                placeholder="Digite o ID..."
-                                min="1"
-                            >
-                           
 
                         </div>
 
