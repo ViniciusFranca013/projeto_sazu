@@ -130,6 +130,21 @@
                         </select>
                     </div>
 
+                    <div>
+                        <label for="prioridade_problema" class="block text-sm font-bold text-[#071D41] mb-1.5">
+                            Prioridade
+                        </label>
+                        <select id="prioridade_problema"
+                                name="prioridade_problema"
+                                required
+                                class="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1351B4]/20 focus:border-[#1351B4] outline-none transition text-sm">
+                            <option value="">Selecione uma opção</option>
+                            <option value="Baixa" {{ old('prioridade_problema', $ocorrencia->prioridade_problema) == 'Baixa' ? 'selected' : '' }}>Baixa</option>
+                            <option value="Media" {{ old('prioridade_problema', $ocorrencia->prioridade_problema) == 'Media' ? 'selected' : '' }}>Média</option>
+                            <option value="Alta" {{ old('prioridade_problema', $ocorrencia->prioridade_problema) == 'Alta' ? 'selected' : '' }}>Alta</option>
+                        </select>
+                    </div>
+
                     
                 </div>
 
