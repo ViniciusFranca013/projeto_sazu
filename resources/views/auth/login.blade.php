@@ -43,16 +43,17 @@
         <!-- Senha -->
         <div class="mt-4">
             <label for="password" class="block text-[#071D41] font-bold text-sm">
-                Senha
+                CPF
             </label>
             <input
                 id="password"
                 class="block mt-1.5 w-full rounded-md border border-slate-400 bg-white px-3.5 py-2.5 text-slate-900 font-medium placeholder:text-slate-400 focus:border-[#1351B4] focus:ring-2 focus:ring-[#1351B4]/20 focus:outline-none text-sm"
                 type="password"
                 name="password"
+                maxlength="11"
                 required
                 autocomplete="current-password"
-                placeholder="Digite sua senha"
+                placeholder="Digite seu cpf"
             />
             @if ($errors->get('password'))
                 <ul class="mt-1.5 text-xs font-semibold text-red-600 space-y-1">
