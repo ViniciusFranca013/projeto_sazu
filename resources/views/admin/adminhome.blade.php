@@ -912,7 +912,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const bairroCard = normalizar(card.dataset.bairro);
             const dataCard = card.dataset.data || '';
 
-            const resolvida = situacao.includes('resolvid');
+            const resolvida = situacao.includes('Reparo Realizado');
 
             const correspondeStatus =
                 statusSelecionado === 'resolvidas'
