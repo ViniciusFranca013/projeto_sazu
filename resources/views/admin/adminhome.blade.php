@@ -477,15 +477,15 @@
 
                             <input type="date" id="filtro-data-final" title="Data final">
 
-                            <div class="filtro-grupo">
-                                <label for="filtroId">ID da ocorrência</label>
-                                <input
-                                    type="number"
-                                    id="filtroId"
-                                    placeholder="Digite o ID..."
-                                    min="1"
-                                >
-                            </div>
+                            
+                            <label for="filtroId">ID da ocorrência</label>
+                            <input
+                                type="number"
+                                id="filtroId"
+                                placeholder="Digite o ID..."
+                                min="1"
+                            >
+                           
 
                         </div>
 
