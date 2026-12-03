@@ -827,7 +827,7 @@
                             </p>
 
                             <a
-                                href="/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit"
+                                href="/admin/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit"
                                 style="
                                     display:block;
                                     margin-top:14px;
