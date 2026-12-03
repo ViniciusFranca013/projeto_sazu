@@ -670,7 +670,7 @@
                 }
 
                 const card = `
-                    <a href="/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit"
+                    <a href="/admin/ocorrencias/${encodeURIComponent(idOcorrencia)}/edit"
                        style="display:block; width:260px; max-width:100%; color:#0f172a; text-decoration:none; font-family:'Public Sans',Arial,sans-serif;">
                         ${fotoHTML}
                         <div style="padding:12px;">
